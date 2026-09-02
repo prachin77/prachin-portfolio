@@ -9,21 +9,21 @@ const projects = [
     stack: "PYTORCH · CUDA · DEEP LEARNING · PYTHON",
     description: "Built a decoder-only Transformer from scratch with 6 multi-head attention layers, causal masking, Pre-LayerNorm residuals, and autoregressive generation over 80M+ tokens.",
     metric: "LOSS 4.53 → 0.48",
-    github: "https://github.com/PrachinNayak",
+    github: "https://github.com/prachin77/LLM",
   },
   {
     name: "REPOJUDGE",
     stack: "PYTHON · LANGGRAPH · FASTAPI · DOCKER · REACT",
     description: "Autonomous multi-agent code due diligence system coordinating 6 specialized agents and deterministic AST, security, complexity, and test tooling.",
     metric: "SCAN LATENCY -65%",
-    github: "https://github.com/PrachinNayak/RepoJudge",
+    github: "https://github.com/prachin77/hack-micro1",
   },
   {
     name: "INSIGHT-HUB",
     stack: "GO · gRPC · FIREBASE · AWS · TYPESCRIPT",
     description: "Microservices blogging platform with real-time messaging, a concurrent WebSocket broker, and a retrieval-augmented generation pipeline.",
     metric: "10K+ CONNECTIONS",
-    github: "https://github.com/PrachinNayak/Insight-Hub",
+    github: "https://github.com/prachin77/insight-hub",
   },
 ]
 
@@ -61,7 +61,7 @@ export function Summary() {
 export default function PortfolioSections() {
   const [activeProject, setActiveProject] = useState(0)
   const [openAchievement, setOpenAchievement] = useState<number | null>(null)
-  const skills = ["JAVA", "GO", "PYTHON", "C/C++", "JAVASCRIPT", "MYSQL", "MONGODB", "FASTAPI", "FLASK", "PYTORCH", "TENSORFLOW", "FINE-TUNING", "MACHINE LEARNING", "AWS", "DOCKER", "RAG", "LLMs", "VECTOR DB", "GROQ"]
+  const skills = ["JAVA", "GO", "PYTHON", "C/C++", "JAVASCRIPT", "MYSQL", "MONGODB", "FASTAPI", "FLASK", "PYTORCH", "TENSORFLOW", "FINE-TUNING", "MACHINE LEARNING", "AWS", "DOCKER", "RAG", "LLMs", "VECTOR DB"]
 
   return (
     <>
@@ -85,7 +85,7 @@ export default function PortfolioSections() {
         </div>
       </section>
       <section id="skills" className="border-y-2 border-black bg-gray-50 py-24"><div className="mx-auto max-w-7xl px-6"><SectionHeading eyebrow="03 / TOOLCHAIN" title="TECHNICAL CAPABILITY" /><div className="flex flex-wrap gap-3">{skills.map((skill) => <span key={skill} className="border border-black px-4 py-3 font-mono text-sm hover:bg-black hover:text-white">{skill}</span>)}</div></div></section>
-      <section id="achievements" className="bg-black py-28 text-white"><div className="mx-auto max-w-7xl px-6"><SectionHeading eyebrow="04 / ACHIEVEMENTS" title="ACHIEVEMENTS" inverted /><div className="grid gap-4 md:grid-cols-2">{[
+      <section id="achievements" className="bg-black py-28 text-white"><div className="mx-auto max-w-7xl px-6"><SectionHeading eyebrow="04 / ACHIEVEMENTS" title="ACHIEVEMENTS" inverted /><div className="grid items-start gap-4 md:grid-cols-2">{[
         { title: "NATIONAL FINALISTS — IBM NATIONAL HACKATHON 2025 · BENGALURU", description: "Led my team to the final round, outranking 6,000+ candidates nationwide. Seeing my strong communication skills, IBM selected me as a testimonial speaker to address 500+ people and nearly 50 industry veterans from around the world." },
         { title: "AMD AI CONTEST 2026 — 43RD RANK NATIONWIDE", description: "Secured the 43rd rank nationwide, placing in the top 0.5% out of 10,000+ participants in Bangalore. Optimized edge-AI inference pipelines while managing strict memory overheads for efficient model deployment." },
         { title: "IBM SWAP CODE COMPETITION 2022 — 2ND POSITION", description: "Refactored complex architectures under tight time constraints and built reliable logic around an unknown code environment and problem statement." },
