@@ -15,6 +15,12 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 })
 
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#000000",
+}
+
 export const metadata: Metadata = {
   title: "Prachin Nayak | Backend & Systems Engineer",
   description:
@@ -34,8 +40,6 @@ export const metadata: Metadata = {
     title: "NexoraSIM™ - AI-Driven eSIM & IoT Platform",
     description: "GSMA-compliant eSIM and IoT connectivity platform for Myanmar",
   },
-  viewport: "width=device-width, initial-scale=1",
-  themeColor: "#000000",
   manifest: "/manifest.json",
     generator: 'v0.app'
 }
