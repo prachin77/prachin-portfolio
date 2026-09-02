@@ -31,7 +31,7 @@ export function Summary() {
   const textRef = useRef<HTMLParagraphElement>(null)
   const pointer = useRef({ x: -1000, y: -1000 })
   const animation = useRef<number | null>(null)
-  const text = "Backend and systems engineer focused on scalable infrastructure, intelligent developer tools, and high-performance machine learning systems."
+  const text = "AI/ML engineer focused on building intelligent models, production machine learning systems, and data-driven products, with a strong backend foundation for scalable, reliable infrastructure."
 
   useEffect(() => {
     const textElement = textRef.current

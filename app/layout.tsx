@@ -22,23 +22,23 @@ export const viewport = {
 }
 
 export const metadata: Metadata = {
-  title: "Prachin Nayak | Backend & Systems Engineer",
+  title: "Prachin Nayak | AI/ML and Backend Engineer",
   description:
-    "Portfolio of Prachin Nayak — backend and systems engineer building scalable infrastructure, AI systems, and high-performance developer tools.",
-  keywords: "Prachin Nayak, backend engineer, systems engineer, Go, Python, AI, machine learning, infrastructure",
+    "Portfolio of Prachin Nayak — AI/ML and backend engineer building intelligent models, production machine learning systems, and scalable infrastructure.",
+  keywords: "Prachin Nayak, AI/ML engineer, machine learning engineer, backend engineer, Python, PyTorch, Go",
   authors: [{ name: "Prachin Nayak" }],
   robots: "index, follow",
   openGraph: {
-    title: "NexoraSIM™ - AI-Driven eSIM & IoT Platform",
-    description: "GSMA-compliant eSIM and IoT connectivity platform for Myanmar",
+    title: "Prachin Nayak | AI/ML and Backend Engineer",
+    description: "AI/ML and backend engineering portfolio of Prachin Nayak",
     type: "website",
     locale: "en_US",
-    siteName: "NexoraSIM",
+    siteName: "Prachin Nayak",
   },
   twitter: {
     card: "summary_large_image",
-    title: "NexoraSIM™ - AI-Driven eSIM & IoT Platform",
-    description: "GSMA-compliant eSIM and IoT connectivity platform for Myanmar",
+    title: "Prachin Nayak | AI/ML and Backend Engineer",
+    description: "AI/ML and backend engineering portfolio of Prachin Nayak",
   },
   manifest: "/manifest.json",
     generator: 'v0.app'
