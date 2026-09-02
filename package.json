@@ -62,7 +62,7 @@
   },
   "pnpm": {
     "overrides": {
-      "electron-to-chromium": "1.5.419"
+      "electron-to-chromium": "1.5.187"
     }
   },
   "devDependencies": {
