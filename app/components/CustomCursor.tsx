@@ -11,7 +11,10 @@ export default function CustomCursor() {
     const overInteractive = (event: MouseEvent) => setActive(Boolean((event.target as HTMLElement).closest("a, button, [role=button]")))
     window.addEventListener("mousemove", move)
     window.addEventListener("mouseover", overInteractive)
-    return () => { window.removeEventListener("mousemove", move); window.removeEventListener("mouseover", overInteractive) }
+    return () => {
+      window.removeEventListener("mousemove", move)
+      window.removeEventListener("mouseover", overInteractive)
+    }
   }, [])
 
   return <div aria-hidden="true" className={`custom-cursor ${active ? "custom-cursor-active" : ""}`} style={{ transform: `translate3d(${point.x}px, ${point.y}px, 0)` }}><span /></div>
