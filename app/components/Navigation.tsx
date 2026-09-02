@@ -14,13 +14,12 @@ export default function Navigation() {
 
   const navItems = [
     { id: "hero", label: "HOME" },
-    { id: "features", label: "FEATURES" },
-    { id: "ai", label: "AI ENGINE" },
-    { id: "vercel", label: "INFRASTRUCTURE" },
+    { id: "summary", label: "SUMMARY" },
+    { id: "experience", label: "EXPERIENCE" },
+    { id: "projects", label: "PROJECTS" },
+    { id: "skills", label: "SKILLS" },
+    { id: "achievements", label: "ACHIEVEMENTS" },
     { id: "contact", label: "CONTACT" },
-    { id: "docs", label: "DOCUMENTATION" },
-    { id: "api", label: "API" },
-    { id: "support", label: "SUPPORT" },
   ]
 
   useEffect(() => {
@@ -91,8 +90,7 @@ export default function Navigation() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4">
         <div className="flex items-center justify-between">
           <div className="font-mono font-bold text-xl tracking-wider shrink-0">
-            NEXORA<span className="font-light">SIM</span>
-            <sup className="text-xs">™</sup>
+            PN<span className="font-light">/SYSTEMS</span>
           </div>
 
           <div className="hidden md:flex items-center relative max-w-[60%]">

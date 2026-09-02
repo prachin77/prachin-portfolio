@@ -16,11 +16,11 @@ const jetbrainsMono = JetBrains_Mono({
 })
 
 export const metadata: Metadata = {
-  title: "NexoraSIM™ - AI-Driven eSIM & IoT Platform | Myanmar",
+  title: "Prachin Nayak | Backend & Systems Engineer",
   description:
-    "GSMA-compliant eSIM and IoT connectivity platform for Myanmar. Advanced AI-powered solutions with global reach, powered by Vercel infrastructure.",
-  keywords: "eSIM, IoT, Myanmar, GSMA, AI, connectivity, telecommunications, Vercel, edge computing, SGP.22",
-  authors: [{ name: "NexoraSIM" }],
+    "Portfolio of Prachin Nayak — backend and systems engineer building scalable infrastructure, AI systems, and high-performance developer tools.",
+  keywords: "Prachin Nayak, backend engineer, systems engineer, Go, Python, AI, machine learning, infrastructure",
+  authors: [{ name: "Prachin Nayak" }],
   robots: "index, follow",
   openGraph: {
     title: "NexoraSIM™ - AI-Driven eSIM & IoT Platform",
