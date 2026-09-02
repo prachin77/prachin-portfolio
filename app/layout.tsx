@@ -27,6 +27,11 @@ export const metadata: Metadata = {
     "Portfolio of Prachin Nayak — AI/ML and backend engineer building intelligent models, production machine learning systems, and scalable infrastructure.",
   keywords: "Prachin Nayak, AI/ML engineer, machine learning engineer, backend engineer, Python, PyTorch, Go",
   authors: [{ name: "Prachin Nayak" }],
+  icons: {
+    icon: "/icon.svg",
+    shortcut: "/icon.svg",
+    apple: "/icon.svg",
+  },
   robots: "index, follow",
   openGraph: {
     title: "Prachin Nayak | AI/ML and Backend Engineer",
