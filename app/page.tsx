@@ -1,14 +1,12 @@
 import { Suspense } from "react"
 import Hero from "./components/Hero"
 import PortfolioSections from "./components/PortfolioSections"
-import CustomCursor from "./components/CustomCursor"
 import Navigation from "./components/Navigation"
 import LoadingSpinner from "./components/LoadingSpinner"
 
 export default function Home() {
   return (
     <main className="min-h-screen bg-white text-black overflow-hidden">
-      <CustomCursor />
       <Navigation />
       <Suspense fallback={<LoadingSpinner />}>
         <Hero />
