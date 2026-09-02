@@ -33,16 +33,17 @@ body {
   font-family: var(--font-mono);
 }
 
-.boot-sequence { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: #000; color: #fff; animation: bootExit .35s ease 1.15s forwards; }
-.boot-sequence__inner { width: min(620px, calc(100% - 3rem)); font-family: var(--font-mono); }
-.boot-sequence__mark { margin-bottom: 3rem; font-size: clamp(1.75rem, 5vw, 3.5rem); letter-spacing: .08em; }
+.boot-sequence { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: #fff; color: #000; animation: entryExit .6s cubic-bezier(.76,0,.24,1) 1.15s forwards; }
+.boot-sequence__inner { width: min(1100px, calc(100% - 3rem)); font-family: var(--font-mono); }
+.boot-sequence__mark { overflow: hidden; margin-bottom: 2rem; font-size: clamp(3rem, 12vw, 10rem); letter-spacing: -.08em; line-height: .85; animation: entryName .9s cubic-bezier(.76,0,.24,1) both; }
 .boot-sequence__mark span { font-weight: 300; }
-.boot-sequence__lines { min-height: 7rem; font-size: .75rem; letter-spacing: .08em; line-height: 2; color: #737373; }
-.boot-sequence__line--active { color: #fff; }
-.boot-sequence__prompt { color: #a3a3a3; }
-.boot-sequence__progress { height: 2px; margin-top: 2rem; background: #262626; }
-.boot-sequence__progress span { display: block; height: 100%; background: #d4d4d4; transition: width .25s ease; }
-@keyframes bootExit { to { opacity: 0; visibility: hidden; } }
+.boot-sequence__lines { min-height: 5rem; border-top: 1px solid #000; padding-top: 1rem; font-size: .7rem; letter-spacing: .08em; line-height: 2; color: #737373; }
+.boot-sequence__line--active { color: #000; }
+.boot-sequence__prompt { color: #737373; }
+.boot-sequence__progress { height: 1px; margin-top: 1.5rem; background: #d4d4d4; }
+.boot-sequence__progress span { display: block; height: 100%; background: #000; transition: width .25s ease; }
+@keyframes entryName { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@keyframes entryExit { to { opacity: 0; visibility: hidden; transform: translateY(-2rem); } }
 @media (prefers-reduced-motion: reduce) { .boot-sequence { display: none; } }
 
 .summary-character { display: inline-block; will-change: transform; }

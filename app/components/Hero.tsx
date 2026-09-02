@@ -238,7 +238,7 @@ export default function Hero() {
             <div className="absolute left-0 top-0 h-full bg-black animate-pulse" style={{ width: "100%" }}></div>
           </div>
           <p className="text-2xl font-light tracking-wide text-gray-600 max-w-3xl mx-auto leading-relaxed">
-            BACKEND & SYSTEMS ENGINEER
+            AI/ML AND BACKEND
             <br />
             <span className="font-mono text-lg">SCALABLE INFRASTRUCTURE • AI SYSTEMS • HIGH PERFORMANCE</span>
           </p>
