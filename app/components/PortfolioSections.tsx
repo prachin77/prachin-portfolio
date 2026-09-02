@@ -9,18 +9,21 @@ const projects = [
     stack: "PYTORCH · CUDA · DEEP LEARNING · PYTHON",
     description: "Built a decoder-only Transformer from scratch with 6 multi-head attention layers, causal masking, Pre-LayerNorm residuals, and autoregressive generation over 80M+ tokens.",
     metric: "LOSS 4.53 → 0.48",
+    github: "https://github.com/PrachinNayak",
   },
   {
     name: "REPOJUDGE",
     stack: "PYTHON · LANGGRAPH · FASTAPI · DOCKER · REACT",
     description: "Autonomous multi-agent code due diligence system coordinating 6 specialized agents and deterministic AST, security, complexity, and test tooling.",
     metric: "SCAN LATENCY -65%",
+    github: "https://github.com/PrachinNayak/RepoJudge",
   },
   {
     name: "INSIGHT-HUB",
     stack: "GO · gRPC · FIREBASE · AWS · TYPESCRIPT",
     description: "Microservices blogging platform with real-time messaging, a concurrent WebSocket broker, and a retrieval-augmented generation pipeline.",
     metric: "10K+ CONNECTIONS",
+    github: "https://github.com/PrachinNayak/Insight-Hub",
   },
 ]
 
@@ -49,7 +52,7 @@ export function Summary() {
             <span key={`${word}-${index}`} className={hovered ? "summary-word" : ""}>{word}{" "}</span>
           ))}
         </p>
-        <p className="mt-10 font-mono text-xs uppercase tracking-widest text-gray-400">[ HOVER TO CLEAR THE SIGNAL ]</p>
+        <p className="mt-10 font-mono text-xs uppercase tracking-widest text-gray-400">[ HOVER TO MAKE SPACE ]</p>
       </div>
     </section>
   )
@@ -57,7 +60,8 @@ export function Summary() {
 
 export default function PortfolioSections() {
   const [activeProject, setActiveProject] = useState(0)
-  const skills = ["JAVA", "GO", "PYTHON", "C/C++", "JAVASCRIPT", "MYSQL", "MONGODB", "FASTAPI", "FLASK", "TENSORFLOW", "AWS", "DOCKER", "RAG", "LLMs", "VECTOR DB", "GROQ"]
+  const [openAchievement, setOpenAchievement] = useState<number | null>(null)
+  const skills = ["JAVA", "GO", "PYTHON", "C/C++", "JAVASCRIPT", "MYSQL", "MONGODB", "FASTAPI", "FLASK", "PYTORCH", "TENSORFLOW", "FINE-TUNING", "MACHINE LEARNING", "AWS", "DOCKER", "RAG", "LLMs", "VECTOR DB", "GROQ"]
 
   return (
     <>
@@ -76,17 +80,17 @@ export default function PortfolioSections() {
           <SectionHeading eyebrow="02 / PROJECTS" title="BUILT FROM FIRST PRINCIPLES" />
           <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
             <div className="space-y-2">{projects.map((project, index) => <button key={project.name} onClick={() => setActiveProject(index)} className={`w-full border-b border-gray-300 p-5 text-left font-mono text-sm tracking-wider ${activeProject === index ? "bg-black text-white" : "hover:bg-gray-100"}`}><span className="mr-4 text-xs opacity-50">0{index + 1}</span>{project.name}</button>)}</div>
-            <article className="border-2 border-black p-8 md:p-12"><div className="mb-16 flex justify-between font-mono text-xs text-gray-500"><span>PROJECT_{String(activeProject + 1).padStart(3, "0")}</span><span>STATUS: SHIPPED</span></div><h3 className="mb-5 font-mono text-3xl font-bold">{projects[activeProject].name}</h3><p className="mb-8 font-mono text-xs tracking-wider text-gray-500">{projects[activeProject].stack}</p><p className="max-w-2xl text-lg leading-relaxed text-gray-700">{projects[activeProject].description}</p><div className="mt-12 border-t border-gray-300 pt-5 font-mono text-sm">{projects[activeProject].metric}</div></article>
+            <article className="border-2 border-black p-8 md:p-12"><div className="mb-16 flex justify-between font-mono text-xs text-gray-500"><span>PROJECT_{String(activeProject + 1).padStart(3, "0")}</span><a href={projects[activeProject].github} target="_blank" rel="noreferrer" className="underline hover:text-black">GITHUB ↗</a></div><h3 className="mb-5 font-mono text-3xl font-bold">{projects[activeProject].name}</h3><p className="mb-8 font-mono text-xs tracking-wider text-gray-500">{projects[activeProject].stack}</p><p className="max-w-2xl text-lg leading-relaxed text-gray-700">{projects[activeProject].description}</p><div className="mt-12 border-t border-gray-300 pt-5 font-mono text-sm">{projects[activeProject].metric}</div></article>
           </div>
         </div>
       </section>
       <section id="skills" className="border-y-2 border-black bg-gray-50 py-24"><div className="mx-auto max-w-7xl px-6"><SectionHeading eyebrow="03 / TOOLCHAIN" title="TECHNICAL CAPABILITY" /><div className="flex flex-wrap gap-3">{skills.map((skill) => <span key={skill} className="border border-black px-4 py-3 font-mono text-sm hover:bg-black hover:text-white">{skill}</span>)}</div></div></section>
       <section id="achievements" className="bg-black py-28 text-white"><div className="mx-auto max-w-7xl px-6"><SectionHeading eyebrow="04 / ACHIEVEMENTS" title="ACHIEVEMENTS" inverted /><div className="grid gap-4 md:grid-cols-2">{[
+        { title: "NATIONAL FINALISTS — IBM NATIONAL HACKATHON 2025 · BENGALURU", description: "Led my team to the final round, outranking 6,000+ candidates nationwide. Seeing my strong communication skills, IBM selected me as a testimonial speaker to address 500+ people and nearly 50 industry veterans from around the world." },
         { title: "AMD AI CONTEST 2026 — 43RD RANK NATIONWIDE", description: "Secured the 43rd rank nationwide, placing in the top 0.5% out of 10,000+ participants in Bangalore. Optimized edge-AI inference pipelines while managing strict memory overheads for efficient model deployment." },
         { title: "IBM SWAP CODE COMPETITION 2022 — 2ND POSITION", description: "Refactored complex architectures under tight time constraints and built reliable logic around an unknown code environment and problem statement." },
-        { title: "IBM NATIONAL HACKATHON 2025 — FINAL ROUND", description: "Led my team to the final round in Bangalore, outranking 6,000+ candidates nationwide. I was selected as an IBM testimonial speaker, presenting on stage to 500+ people and nearly 50 industry veterans from around the world." },
-        { title: "IBM SDE ROLE — FAST-TRACKED INTERVIEW", description: "My technical performance led IBM to fast-track me directly to the final interview round for an SDE role." },
-      ].map((item, index) => <article key={item.title} className="border border-gray-700 p-6 font-mono hover:border-white"><div className="mb-5 flex gap-4 text-sm"><span className="text-gray-500">0{index + 1}</span><h3>{item.title}</h3></div><p className="text-sm leading-relaxed text-gray-300">{item.description}</p></article>)}</div></div></section>
+        { title: "IBM SDE ROLE — FINAL ROUND", description: "Cleared every technical round from coding through the interview stages, demonstrating the technical rigor required to reach IBM’s final SDE interview round." },
+      ].map((item, index) => <article key={item.title} className="border border-gray-700 p-6 font-mono hover:border-white"><div className="flex items-start justify-between gap-4"><div className="flex gap-4 text-sm"><span className="text-gray-500">0{index + 1}</span><h3>{item.title}</h3></div><button type="button" aria-expanded={openAchievement === index} aria-label={`${openAchievement === index ? "Hide" : "Show"} ${item.title} description`} onClick={() => setOpenAchievement(openAchievement === index ? null : index)} className="flex h-7 w-7 shrink-0 items-center justify-center border border-gray-500 bg-black text-lg leading-none text-white transition-colors hover:bg-white hover:text-black">{openAchievement === index ? "−" : "+"}</button></div>{openAchievement === index && <p className="mt-6 border-t border-gray-700 pt-5 text-sm leading-relaxed text-gray-300">{item.description}</p>}</article>)}</div></div></section>
     </>
   )
 }

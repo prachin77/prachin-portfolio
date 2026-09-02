@@ -232,7 +232,7 @@ export default function Hero() {
 
         <div className="mb-12">
           <h1 className="text-8xl font-light tracking-wider mb-6 font-mono">
-            PRACHIN<span className="font-bold">NAYAK</span>
+            PRACHIN <span className="font-bold pl-4">NAYAK</span>
           </h1>
           <div className="w-40 h-px bg-black mx-auto mb-8 relative">
             <div className="absolute left-0 top-0 h-full bg-black animate-pulse" style={{ width: "100%" }}></div>
