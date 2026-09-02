@@ -33,16 +33,14 @@ body {
   font-family: var(--font-mono);
 }
 
-.boot-sequence { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: #fff; color: #000; animation: entryExit .6s cubic-bezier(.76,0,.24,1) 1.15s forwards; }
+.boot-sequence { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: #fff; color: #000; animation: entryExit .8s cubic-bezier(.76,0,.24,1) 3.1s forwards; }
 .boot-sequence__inner { width: min(1100px, calc(100% - 3rem)); font-family: var(--font-mono); }
-.boot-sequence__mark { overflow: hidden; margin-bottom: 2rem; font-size: clamp(3rem, 12vw, 10rem); letter-spacing: -.08em; line-height: .85; animation: entryName .9s cubic-bezier(.76,0,.24,1) both; }
-.boot-sequence__mark span { font-weight: 300; }
+.boot-sequence__mark { margin-bottom: 2rem; font-size: clamp(3rem, 12vw, 10rem); letter-spacing: -.08em; line-height: .85; }
 .boot-sequence__lines { min-height: 5rem; border-top: 1px solid #000; padding-top: 1rem; font-size: .7rem; letter-spacing: .08em; line-height: 2; color: #737373; }
 .boot-sequence__line--active { color: #000; }
-.boot-sequence__prompt { color: #737373; }
 .boot-sequence__progress { height: 1px; margin-top: 1.5rem; background: #d4d4d4; }
-.boot-sequence__progress span { display: block; height: 100%; background: #000; transition: width .25s ease; }
-@keyframes entryName { from { transform: translateY(100%); } to { transform: translateY(0); } }
+.boot-sequence__progress span { display: block; height: 100%; width: 100%; background: #000; animation: entryProgress 2.5s ease both; transform-origin: left; }
+@keyframes entryProgress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes entryExit { to { opacity: 0; visibility: hidden; transform: translateY(-2rem); } }
 @media (prefers-reduced-motion: reduce) { .boot-sequence { display: none; } }
 
