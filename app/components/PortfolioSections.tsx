@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import type { ReactNode } from "react"
 
 const projects = [
@@ -28,34 +28,44 @@ const projects = [
 ]
 
 export function Summary() {
-  const [position, setPosition] = useState({ x: -1000, y: -1000 })
-  const [hovered, setHovered] = useState(false)
+  const textRef = useRef<HTMLParagraphElement>(null)
+  const pointer = useRef({ x: -1000, y: -1000 })
+  const animation = useRef<number | null>(null)
   const text = "Backend and systems engineer focused on scalable infrastructure, intelligent developer tools, and high-performance machine learning systems."
 
-  return (
-    <section id="summary" className="relative border-y-2 border-black bg-white py-24 md:py-32">
-      <div className="mx-auto max-w-7xl px-6">
-        <div className="mb-12 flex items-center gap-4 font-mono text-xs tracking-[0.25em] text-gray-500">
-          <span className="h-2 w-2 animate-pulse bg-black" /> SYSTEM SUMMARY
-        </div>
-        <p
-          className="summary-text max-w-5xl font-mono text-3xl font-light leading-relaxed tracking-tight md:text-5xl"
-          onMouseEnter={() => setHovered(true)}
-          onMouseLeave={() => {
-            setHovered(false)
-            setPosition({ x: -1000, y: -1000 })
-          }}
-          onMouseMove={(event) => setPosition({ x: event.clientX, y: event.clientY })}
-          style={{ ["--cursor-x" as string]: `${position.x}px`, ["--cursor-y" as string]: `${position.y}px` }}
-        >
-          {text.split(" ").map((word, index) => (
-            <span key={`${word}-${index}`} className={hovered ? "summary-word" : ""}>{word}{" "}</span>
-          ))}
-        </p>
-        <p className="mt-10 font-mono text-xs uppercase tracking-widest text-gray-400">[ HOVER TO MAKE SPACE ]</p>
-      </div>
-    </section>
-  )
+  useEffect(() => {
+    const textElement = textRef.current
+    if (!textElement || !window.matchMedia("(pointer: fine)").matches) return
+    const characters = Array.from(textElement.querySelectorAll<HTMLElement>("[data-summary-character]"))
+    const tick = () => {
+      characters.forEach((character) => {
+        const rect = character.getBoundingClientRect()
+        const dx = pointer.current.x - (rect.left + rect.width / 2)
+        const dy = pointer.current.y - (rect.top + rect.height / 2)
+        const distance = Math.hypot(dx, dy)
+        const radius = 105
+        const strength = Math.max(0, 1 - distance / radius)
+        const amount = strength * strength * 18
+        const length = Math.max(distance, 1)
+        const targetX = (-dx / length) * amount
+        const targetY = (-dy / length) * amount
+        const currentX = Number(character.dataset.x || 0)
+        const currentY = Number(character.dataset.y || 0)
+        const nextX = currentX + (targetX - currentX) * 0.16
+        const nextY = currentY + (targetY - currentY) * 0.16
+        character.dataset.x = String(nextX)
+        character.dataset.y = String(nextY)
+        character.style.transform = `translate3d(${nextX}px, ${nextY}px, 0)`
+      })
+      animation.current = requestAnimationFrame(tick)
+    }
+    const move = (event: MouseEvent) => { pointer.current = { x: event.clientX, y: event.clientY } }
+    window.addEventListener("mousemove", move)
+    animation.current = requestAnimationFrame(tick)
+    return () => { window.removeEventListener("mousemove", move); if (animation.current) cancelAnimationFrame(animation.current) }
+  }, [])
+
+  return <section id="summary" className="relative border-y-2 border-black bg-white py-24 md:py-32"><div className="mx-auto max-w-7xl px-6"><div className="mb-12 flex items-center gap-4 font-mono text-xs tracking-[0.25em] text-gray-500"><span className="h-2 w-2 animate-pulse bg-black" /> SYSTEM SUMMARY</div><p ref={textRef} className="summary-text max-w-5xl font-mono text-3xl font-light leading-relaxed tracking-tight md:text-5xl">{Array.from(text).map((character, index) => <span key={`${character}-${index}`} data-summary-character className="summary-character">{character === " " ? "\u00A0" : character}</span>)}</p><p className="mt-10 font-mono text-xs uppercase tracking-widest text-gray-400">[ MOVE THROUGH THE SUMMARY ]</p></div></section>
 }
 
 export default function PortfolioSections() {
@@ -85,7 +95,7 @@ export default function PortfolioSections() {
         </div>
       </section>
       <section id="skills" className="border-y-2 border-black bg-gray-50 py-24"><div className="mx-auto max-w-7xl px-6"><SectionHeading eyebrow="03 / TOOLCHAIN" title="TECHNICAL CAPABILITY" /><div className="flex flex-wrap gap-3">{skills.map((skill) => <span key={skill} className="border border-black px-4 py-3 font-mono text-sm hover:bg-black hover:text-white">{skill}</span>)}</div></div></section>
-      <section id="achievements" className="bg-black py-28 text-white"><div className="mx-auto max-w-7xl px-6"><SectionHeading eyebrow="04 / ACHIEVEMENTS" title="ACHIEVEMENTS" inverted /><div className="flex flex-col gap-4 md:flex-row md:items-start"><div className="flex min-w-0 flex-1 flex-col gap-4">{[
+      <section id="achievements" className="bg-black py-28 text-white"><div className="mx-auto max-w-7xl px-6"><SectionHeading eyebrow="04 / ACHIEVEMENTS" title="SIGNAL ACQUIRED" inverted /><div className="flex flex-col gap-4 md:flex-row md:items-start"><div className="flex min-w-0 flex-1 flex-col gap-4">{[
         { title: "NATIONAL FINALISTS — IBM NATIONAL HACKATHON 2025 · BENGALURU", description: "Led my team to the final round, outranking 6,000+ candidates nationwide. Seeing my strong communication skills, IBM selected me as a testimonial speaker to address 500+ people and nearly 50 industry veterans from around the world." },
         { title: "IBM SWAP CODE COMPETITION 2022 — 2ND POSITION", description: "Refactored complex architectures under tight time constraints and built reliable logic around an unknown code environment and problem statement." },
       ].map((item, index) => <AchievementCard key={item.title} item={item} index={index} openAchievement={openAchievement} setOpenAchievement={setOpenAchievement} />)}</div><div className="flex min-w-0 flex-1 flex-col gap-4">{[
