@@ -33,6 +33,18 @@ body {
   font-family: var(--font-mono);
 }
 
+.boot-sequence { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: #000; color: #fff; animation: bootExit .35s ease 1.15s forwards; }
+.boot-sequence__inner { width: min(620px, calc(100% - 3rem)); font-family: var(--font-mono); }
+.boot-sequence__mark { margin-bottom: 3rem; font-size: clamp(1.75rem, 5vw, 3.5rem); letter-spacing: .08em; }
+.boot-sequence__mark span { font-weight: 300; }
+.boot-sequence__lines { min-height: 7rem; font-size: .75rem; letter-spacing: .08em; line-height: 2; color: #737373; }
+.boot-sequence__line--active { color: #fff; }
+.boot-sequence__prompt { color: #a3a3a3; }
+.boot-sequence__progress { height: 2px; margin-top: 2rem; background: #262626; }
+.boot-sequence__progress span { display: block; height: 100%; background: #d4d4d4; transition: width .25s ease; }
+@keyframes bootExit { to { opacity: 0; visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { .boot-sequence { display: none; } }
+
 .summary-character { display: inline-block; will-change: transform; }
 @media (prefers-reduced-motion: reduce), (pointer: coarse) { .summary-character { transform: none !important; } }
 
