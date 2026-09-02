@@ -8,7 +8,10 @@ export default function CustomCursor() {
 
   useEffect(() => {
     const move = (event: MouseEvent) => setPoint({ x: event.clientX, y: event.clientY })
-    const overInteractive = (event: MouseEvent) => setActive(Boolean((event.target as HTMLElement).closest("a, button, [role=button]")))
+    const overInteractive = (event: MouseEvent) => {
+      const target = event.target as HTMLElement | null
+      setActive(Boolean(target?.closest("a, button, [role='button']")))
+    }
     window.addEventListener("mousemove", move)
     window.addEventListener("mouseover", overInteractive)
     return () => {
