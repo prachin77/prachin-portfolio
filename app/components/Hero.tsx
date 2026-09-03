@@ -117,7 +117,7 @@ export default function Hero() {
         <div className="absolute top-1/2 left-10 w-8 h-8 border border-black opacity-10 rotate-45"></div>
       </div>
 
-      <div className="relative z-10 text-center max-w-6xl mx-auto px-6">
+      <div className="relative z-10 text-center max-w-6xl mx-auto px-6 pb-16">
         <div className="mb-20 flex justify-center">
           <div className="relative w-96 h-96" style={{ transform: `scale(${pulseScale})` }}>
             <svg
