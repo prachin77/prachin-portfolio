@@ -76,9 +76,19 @@ export default function PortfolioSections() {
   return (
     <>
       <Summary />
+      <section id="education" className="bg-white py-28">
+        <div className="mx-auto max-w-7xl px-6">
+          <SectionHeading eyebrow="01 / EDUCATION" title="FOUNDATIONS FOR INTELLIGENT SYSTEMS" />
+          <article className="border-2 border-gray-300 bg-white p-8 md:p-10 hover:border-black">
+            <div className="mb-10 flex flex-wrap justify-between gap-4 font-mono text-xs text-gray-500"><span>2022 — 2026</span><span>GANPAT UNIVERSITY · INDIA</span></div>
+            <h3 className="font-mono text-2xl font-bold">B.TECH IN COMPUTER SCIENCE &amp; ENGINEERING</h3>
+            <p className="mt-4 max-w-2xl font-mono text-sm leading-relaxed text-gray-600">Specialization in Big Data Analytics, with a focus on machine learning, data systems, and the backend foundations that bring intelligent products into production.</p>
+          </article>
+        </div>
+      </section>
       <section id="experience" className="bg-gray-50 py-28">
         <div className="mx-auto max-w-7xl px-6">
-          <SectionHeading eyebrow="01 / EXPERIENCE" title="SYSTEMS IN PRODUCTION" />
+          <SectionHeading eyebrow="02 / EXPERIENCE" title="SYSTEMS IN PRODUCTION" />
           <div className="grid gap-6 md:grid-cols-2">
             <Experience title="BACKEND ENGINEER" company="NUVION TECHNOLOGIES" date="MAY 2024 — OCT 2024" location="GANDHINAGAR, GUJARAT">Worked in a fast-paced startup environment, contributing to scalable backend systems and secure authentication. Designed complete authentication with Google OAuth, built maintainable RESTful APIs, and developed robust high-availability logic for concurrent requests. Applied token-based authentication, secure session handling, and data protection best practices while collaborating with cross-functional teams to improve reliability and performance.</Experience>
             <Experience title="SYSTEM DESIGN ENGINEER INTERN" company="AXENTRA OS" date="FEB 2026 — JUL 2026" location="REMOTE · MUMBAI, INDIA">Worked in system design and performance optimization, focusing on scalability, efficiency, and architecture improvements. Optimized performance with Redis caching, proposed workflow improvements, and designed comprehensive test cases. Scaled a high-load system from approximately 100K to 500K requests per minute by redesigning request handling, optimizing concurrency and resource utilization, and removing bottlenecks without relying on Kafka.</Experience>
@@ -87,7 +97,7 @@ export default function PortfolioSections() {
       </section>
       <section id="projects" className="bg-white py-28">
         <div className="mx-auto max-w-7xl px-6">
-          <SectionHeading eyebrow="02 / PROJECTS" title="BUILT FROM FIRST PRINCIPLES" />
+          <SectionHeading eyebrow="03 / PROJECTS" title="BUILT FROM FIRST PRINCIPLES" />
           <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
             <div className="space-y-2">{projects.map((project, index) => <button key={project.name} onClick={() => setActiveProject(index)} className={`w-full border-b border-gray-300 p-5 text-left font-mono text-sm tracking-wider ${activeProject === index ? "bg-black text-white" : "hover:bg-gray-100"}`}><span className="mr-4 text-xs opacity-50">0{index + 1}</span>{project.name}</button>)}</div>
             <article className="border-2 border-black p-8 md:p-12"><div className="mb-16 flex justify-between font-mono text-xs text-gray-500"><span>PROJECT_{String(activeProject + 1).padStart(3, "0")}</span><a href={projects[activeProject].github} target="_blank" rel="noreferrer" className="underline hover:text-black">GITHUB ↗</a></div><h3 className="mb-5 font-mono text-3xl font-bold">{projects[activeProject].name}</h3><p className="mb-8 font-mono text-xs tracking-wider text-gray-500">{projects[activeProject].stack}</p><p className="max-w-2xl text-lg leading-relaxed text-gray-700">{projects[activeProject].description}</p><div className="mt-12 border-t border-gray-300 pt-5 font-mono text-sm">{projects[activeProject].metric}</div></article>
