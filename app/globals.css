@@ -47,6 +47,13 @@ body {
 .summary-character { display: inline-block; will-change: transform; }
 @media (prefers-reduced-motion: reduce), (pointer: coarse) { .summary-character { transform: none !important; } }
 
+.audio-controls { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 80; display: flex; align-items: center; gap: .35rem; border: 1px solid #000; background: rgba(255,255,255,.94); padding: .45rem; font-family: var(--font-mono); font-size: .62rem; letter-spacing: .08em; }
+.audio-controls__label { padding: 0 .35rem; color: #737373; }
+.audio-controls__button { border: 1px solid transparent; background: transparent; padding: .35rem .45rem; color: #525252; font: inherit; letter-spacing: inherit; cursor: pointer; }
+.audio-controls__button:hover, .audio-controls__button:focus-visible, .audio-controls__button.is-active { border-color: #000; color: #000; }
+.audio-controls__stop { border-left: 1px solid #d4d4d4; padding-left: .7rem; }
+@media (max-width: 640px) { .audio-controls { right: .75rem; bottom: .75rem; } .audio-controls__label { display: none; } }
+
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
