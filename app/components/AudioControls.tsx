@@ -24,21 +24,40 @@ function createAmbientSound(context: AudioContext) {
   const master = context.createGain()
   const filter = context.createBiquadFilter()
   filter.type = "lowpass"
-  filter.frequency.value = 850
-  master.gain.value = 0.018
+  filter.frequency.value = 1500
+  master.gain.value = 0.024
   filter.connect(master).connect(context.destination)
 
-  const oscillators = [174.61, 261.63, 349.23].map((frequency, index) => {
-    const oscillator = context.createOscillator()
-    oscillator.type = index === 1 ? "sine" : "triangle"
-    oscillator.frequency.value = frequency
-    oscillator.detune.value = index * 3
-    oscillator.connect(filter)
-    oscillator.start()
-    return oscillator
-  })
+  const bass = context.createOscillator()
+  bass.type = "triangle"
+  bass.frequency.value = 130.81
+  bass.connect(filter)
+  bass.start()
 
-  return () => oscillators.forEach((oscillator) => oscillator.stop())
+  const notes = [261.63, 329.63, 392, 523.25, 659.25, 523.25, 392, 329.63]
+  let step = 0
+  const playPulse = () => {
+    const now = context.currentTime
+    const oscillator = context.createOscillator()
+    const envelope = context.createGain()
+    oscillator.type = "triangle"
+    oscillator.frequency.setValueAtTime(notes[step % notes.length], now)
+    envelope.gain.setValueAtTime(0.0001, now)
+    envelope.gain.exponentialRampToValueAtTime(0.12, now + 0.015)
+    envelope.gain.exponentialRampToValueAtTime(0.0001, now + 0.22)
+    oscillator.connect(envelope).connect(filter)
+    oscillator.start(now)
+    oscillator.stop(now + 0.24)
+    step += 1
+  }
+
+  playPulse()
+  const pulseTimer = window.setInterval(playPulse, 240)
+
+  return () => {
+    window.clearInterval(pulseTimer)
+    bass.stop()
+  }
 }
 
 export default function AudioControls() {
