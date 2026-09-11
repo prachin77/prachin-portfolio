@@ -20,6 +20,7 @@ export default function Navigation() {
     { id: "skills", label: "SKILLS" },
     { id: "achievements", label: "ACHIEVEMENTS" },
     { id: "contact", label: "CONTACT" },
+    { id: "blog", label: "BLOG", href: "/blog" },
   ]
 
   useEffect(() => {
@@ -112,7 +113,7 @@ export default function Navigation() {
               {navItems.map((item) => (
                 <a
                   key={item.id}
-                  href={`#${item.id}`}
+                  href={item.href ?? `#${item.id}`}
                   className={`text-sm font-mono tracking-wide transition-all duration-200 hover:text-gray-600 whitespace-nowrap relative ${
                     activeSection === item.id ? "text-black" : "text-gray-500"
                   }`}
@@ -157,7 +158,7 @@ export default function Navigation() {
             {navItems.map((item) => (
               <a
                 key={item.id}
-                href={`#${item.id}`}
+                href={item.href ?? `#${item.id}`}
                 className={`block py-3 px-2 text-sm font-mono tracking-wide transition-colors rounded ${
                   activeSection === item.id ? "text-black bg-gray-100 font-bold" : "text-gray-500 hover:text-gray-700"
                 }`}

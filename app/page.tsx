@@ -4,13 +4,11 @@ import PortfolioSections from "./components/PortfolioSections"
 import Navigation from "./components/Navigation"
 import LoadingSpinner from "./components/LoadingSpinner"
 import BootSequence from "./components/BootSequence"
-import AudioControls from "./components/AudioControls"
 
 export default function Home() {
   return (
     <main className="min-h-screen bg-white text-black overflow-hidden">
       <BootSequence />
-      <AudioControls />
       <Navigation />
       <Suspense fallback={<LoadingSpinner />}>
         <Hero />
