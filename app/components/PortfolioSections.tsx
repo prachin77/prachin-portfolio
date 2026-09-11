@@ -34,7 +34,7 @@ export function Summary() {
 export default function PortfolioSections() {
   const [activeProject, setActiveProject] = useState(0)
   const [openAchievement, setOpenAchievement] = useState<string | null>(null)
-  const skills = ["GO", "PYTHON", "C/C++", "NUMPY", "PYTORCH", "TENSORFLOW", "LORA", "SFT", "PEFT", "FINE-TUNING", "MACHINE LEARNING", "AWS", "DOCKER", "RAG", "LLMs", "VECTOR DB"]
+  const skills = ["GO", "PYTHON", "C/C++", "LINUX", "NUMPY", "PYTORCH", "TENSORFLOW", "LORA", "SFT", "PEFT", "FINE-TUNING", "MACHINE LEARNING", "AWS", "DOCKER", "RAG", "LLMs", "VECTOR DB"]
 
   return (
     <>
@@ -59,7 +59,7 @@ export default function PortfolioSections() {
       </section>
       <section id="skills" className="border-y-2 border-black bg-gray-50 py-24"><div className="mx-auto max-w-7xl px-6"><SectionHeading eyebrow="04 / TOOLCHAIN" title="TECHNICAL CAPABILITY" /><div className="flex flex-wrap gap-3">{skills.map((skill) => <span key={skill} className="border border-black px-4 py-3 font-mono text-sm hover:bg-black hover:text-white">{skill}</span>)}</div></div></section>
       <section id="achievements" className="bg-black py-28 text-white"><div className="mx-auto max-w-7xl px-6"><SectionHeading eyebrow="05 / ACHIEVEMENTS" title="SIGNAL ACQUIRED" inverted /><div className="flex flex-col gap-4 md:flex-row md:items-start"><div className="flex min-w-0 flex-1 flex-col gap-4">{[
-        { title: "NATIONAL FINALISTS — IBM NATIONAL HACKATHON 2025 · BENGALURU", description: "Led my team to the final round, outranking 6,000+ candidates nationwide. Seeing my strong communication skills, IBM selected me as a testimonial speaker to address 500+ people and nearly 50 industry veterans from around the world." },
+        { title: "NATIONAL FINALISTS — IBM NATIONAL HACKATHON 2025 · BENGALURU", description: "Cleared the coding round among 6,000+ candidates across India, earning finalist status. I then led my team through the national finals. Seeing my strong communication skills, IBM selected me as a testimonial speaker to address 500+ people and nearly 50 industry veterans from around the world." },
         { title: "IBM SWAP CODE COMPETITION 2022 — 2ND POSITION", description: "Refactored complex architectures under tight time constraints and built reliable logic around an unknown code environment and problem statement." },
       ].map((item, index) => <AchievementCard key={item.title} item={item} number={index === 0 ? 1 : 3} id={`achievement-${index === 0 ? 1 : 3}`} openAchievement={openAchievement} setOpenAchievement={setOpenAchievement} />)}</div><div className="flex min-w-0 flex-1 flex-col gap-4">{[
         { title: "AMD AI CONTEST 2026 — 43RD RANK NATIONWIDE", description: "Secured the 43rd rank nationwide, placing in the top 0.5% out of 10,000+ participants in Bangalore. Optimized edge-AI inference pipelines while managing strict memory overheads for efficient model deployment." },
