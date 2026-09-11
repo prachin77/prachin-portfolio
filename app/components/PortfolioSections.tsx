@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useState } from "react"
 import type { ReactNode } from "react"
 
 const projects = [
@@ -28,64 +28,17 @@ const projects = [
 ]
 
 export function Summary() {
-  const textRef = useRef<HTMLParagraphElement>(null)
-  const pointer = useRef({ x: -1000, y: -1000 })
-  const animation = useRef<number | null>(null)
-  const text = "AI/ML engineer focused on building intelligent models, production machine learning systems, and data-driven products, with a strong backend foundation for scalable, reliable infrastructure."
-
-  useEffect(() => {
-    const textElement = textRef.current
-    if (!textElement || !window.matchMedia("(pointer: fine)").matches) return
-    const characters = Array.from(textElement.querySelectorAll<HTMLElement>("[data-summary-character]"))
-    const tick = () => {
-      characters.forEach((character) => {
-        const rect = character.getBoundingClientRect()
-        const dx = pointer.current.x - (rect.left + rect.width / 2)
-        const dy = pointer.current.y - (rect.top + rect.height / 2)
-        const distance = Math.hypot(dx, dy)
-        const radius = 105
-        const strength = Math.max(0, 1 - distance / radius)
-        const amount = strength * strength * 18
-        const length = Math.max(distance, 1)
-        const targetX = (-dx / length) * amount
-        const targetY = (-dy / length) * amount
-        const currentX = Number(character.dataset.x || 0)
-        const currentY = Number(character.dataset.y || 0)
-        const nextX = currentX + (targetX - currentX) * 0.16
-        const nextY = currentY + (targetY - currentY) * 0.16
-        character.dataset.x = String(nextX)
-        character.dataset.y = String(nextY)
-        character.style.transform = `translate3d(${nextX}px, ${nextY}px, 0)`
-      })
-      animation.current = requestAnimationFrame(tick)
-    }
-    const move = (event: MouseEvent) => { pointer.current = { x: event.clientX, y: event.clientY } }
-    window.addEventListener("mousemove", move)
-    animation.current = requestAnimationFrame(tick)
-    return () => { window.removeEventListener("mousemove", move); if (animation.current) cancelAnimationFrame(animation.current) }
-  }, [])
-
-  return <section id="summary" className="relative border-y-2 border-black bg-white py-24 md:py-32"><div className="mx-auto max-w-7xl px-6"><div className="mb-12 flex items-center gap-4 font-mono text-xs tracking-[0.25em] text-gray-500"><span className="h-2 w-2 animate-pulse bg-black" /> SYSTEM SUMMARY</div><p ref={textRef} className="summary-text max-w-5xl font-mono text-3xl font-light leading-relaxed tracking-tight md:text-5xl">{Array.from(text).map((character, index) => <span key={`${character}-${index}`} data-summary-character className="summary-character">{character === " " ? "\u00A0" : character}</span>)}</p></div></section>
+  return <section id="summary" className="border-y-2 border-black bg-white py-20 md:py-24"><div className="mx-auto max-w-7xl px-6"><div className="mb-12 flex items-center gap-4 font-mono text-xs tracking-[0.25em] text-gray-500"><span className="h-2 w-2 bg-black" /> PROFILE / FOUNDATIONS</div><div className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16"><div className="lg:border-r lg:border-gray-300 lg:pr-16"><p className="max-w-3xl font-mono text-xl font-light leading-relaxed tracking-tight text-gray-900 md:text-2xl">My engineering philosophy is simple: understand the stack from the ground up. I don&apos;t just string together APIs or rely on heavy abstractions. I prefer to build from the metal up—whether that means constructing custom machine learning models from scratch in numpy/PyTorch, managing zero-allocation memory pools in Go, or architecting efficient backend pipelines. My focus is entirely on writing rigorous, highly optimized code that ensures production systems run as cleanly and efficiently as possible.</p></div><article id="education" className="border border-gray-300 bg-gray-50 p-7 md:p-8"><div className="mb-8 flex flex-wrap justify-between gap-3 font-mono text-xs text-gray-500"><span>2022 — 2026</span><span>GANPAT UNIVERSITY · INDIA</span></div><h3 className="font-mono text-xl font-bold leading-snug">B.TECH IN COMPUTER SCIENCE &amp; ENGINEERING</h3><p className="mt-4 font-mono text-sm leading-relaxed text-gray-600">Specialization in Big Data Analytics, with a focus on machine learning, data systems, and the backend foundations that bring intelligent products into production.</p></article></div></div></section>
 }
 
 export default function PortfolioSections() {
   const [activeProject, setActiveProject] = useState(0)
   const [openAchievement, setOpenAchievement] = useState<string | null>(null)
-  const skills = ["JAVA", "GO", "PYTHON", "C/C++", "JAVASCRIPT", "MYSQL", "MONGODB", "FASTAPI", "FLASK", "PYTORCH", "TENSORFLOW", "FINE-TUNING", "MACHINE LEARNING", "AWS", "DOCKER", "RAG", "LLMs", "VECTOR DB"]
+  const skills = ["GO", "PYTHON", "C/C++", "NUMPY", "PYTORCH", "TENSORFLOW", "LORA", "SFT", "PEFT", "FINE-TUNING", "MACHINE LEARNING", "AWS", "DOCKER", "RAG", "LLMs", "VECTOR DB"]
 
   return (
     <>
       <Summary />
-      <section id="education" className="bg-white py-28">
-        <div className="mx-auto max-w-7xl px-6">
-          <SectionHeading eyebrow="01 / EDUCATION" title="FOUNDATIONS FOR INTELLIGENT SYSTEMS" />
-          <article className="border-2 border-gray-300 bg-white p-8 md:p-10 hover:border-black">
-            <div className="mb-10 flex flex-wrap justify-between gap-4 font-mono text-xs text-gray-500"><span>2022 — 2026</span><span>GANPAT UNIVERSITY · INDIA</span></div>
-            <h3 className="font-mono text-2xl font-bold">B.TECH IN COMPUTER SCIENCE &amp; ENGINEERING</h3>
-            <p className="mt-4 max-w-2xl font-mono text-sm leading-relaxed text-gray-600">Specialization in Big Data Analytics, with a focus on machine learning, data systems, and the backend foundations that bring intelligent products into production.</p>
-          </article>
-        </div>
-      </section>
       <section id="experience" className="bg-gray-50 py-28">
         <div className="mx-auto max-w-7xl px-6">
           <SectionHeading eyebrow="02 / EXPERIENCE" title="SYSTEMS IN PRODUCTION" />
@@ -104,8 +57,8 @@ export default function PortfolioSections() {
           </div>
         </div>
       </section>
-      <section id="skills" className="border-y-2 border-black bg-gray-50 py-24"><div className="mx-auto max-w-7xl px-6"><SectionHeading eyebrow="03 / TOOLCHAIN" title="TECHNICAL CAPABILITY" /><div className="flex flex-wrap gap-3">{skills.map((skill) => <span key={skill} className="border border-black px-4 py-3 font-mono text-sm hover:bg-black hover:text-white">{skill}</span>)}</div></div></section>
-      <section id="achievements" className="bg-black py-28 text-white"><div className="mx-auto max-w-7xl px-6"><SectionHeading eyebrow="04 / ACHIEVEMENTS" title="SIGNAL ACQUIRED" inverted /><div className="flex flex-col gap-4 md:flex-row md:items-start"><div className="flex min-w-0 flex-1 flex-col gap-4">{[
+      <section id="skills" className="border-y-2 border-black bg-gray-50 py-24"><div className="mx-auto max-w-7xl px-6"><SectionHeading eyebrow="04 / TOOLCHAIN" title="TECHNICAL CAPABILITY" /><div className="flex flex-wrap gap-3">{skills.map((skill) => <span key={skill} className="border border-black px-4 py-3 font-mono text-sm hover:bg-black hover:text-white">{skill}</span>)}</div></div></section>
+      <section id="achievements" className="bg-black py-28 text-white"><div className="mx-auto max-w-7xl px-6"><SectionHeading eyebrow="05 / ACHIEVEMENTS" title="SIGNAL ACQUIRED" inverted /><div className="flex flex-col gap-4 md:flex-row md:items-start"><div className="flex min-w-0 flex-1 flex-col gap-4">{[
         { title: "NATIONAL FINALISTS — IBM NATIONAL HACKATHON 2025 · BENGALURU", description: "Led my team to the final round, outranking 6,000+ candidates nationwide. Seeing my strong communication skills, IBM selected me as a testimonial speaker to address 500+ people and nearly 50 industry veterans from around the world." },
         { title: "IBM SWAP CODE COMPETITION 2022 — 2ND POSITION", description: "Refactored complex architectures under tight time constraints and built reliable logic around an unknown code environment and problem statement." },
       ].map((item, index) => <AchievementCard key={item.title} item={item} number={index === 0 ? 1 : 3} id={`achievement-${index === 0 ? 1 : 3}`} openAchievement={openAchievement} setOpenAchievement={setOpenAchievement} />)}</div><div className="flex min-w-0 flex-1 flex-col gap-4">{[
