@@ -44,8 +44,8 @@ body {
 @keyframes entryExit { 0% { opacity: 1; transform: translateY(0); } 70% { opacity: .4; } 100% { opacity: 0; visibility: hidden; transform: translateY(-1rem); } }
 @media (prefers-reduced-motion: reduce) { .boot-sequence { display: none; } }
 
-.summary-hover [data-summary-letter] { display: inline-block; will-change: transform; transition: transform 120ms cubic-bezier(.22,1,.36,1); }
-@media (prefers-reduced-motion: reduce), (pointer: coarse) { .summary-hover [data-summary-letter] { transform: none !important; } }
+.summary-surface { isolation: isolate; }
+@media (prefers-reduced-motion: reduce), (pointer: coarse) { .summary-surface canvas { display: none; } }
 
 /* Custom scrollbar */
 ::-webkit-scrollbar {
