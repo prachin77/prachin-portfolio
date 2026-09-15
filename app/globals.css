@@ -45,7 +45,8 @@ body {
 @media (prefers-reduced-motion: reduce) { .boot-sequence { display: none; } }
 
 .summary-surface { isolation: isolate; }
-@media (prefers-reduced-motion: reduce), (pointer: coarse) { .summary-surface canvas { display: none; } }
+.summary-word { display: inline-block; will-change: transform; transition: transform 160ms cubic-bezier(.22,1,.36,1); }
+@media (prefers-reduced-motion: reduce), (pointer: coarse) { .summary-word { transform: none !important; } }
 
 /* Custom scrollbar */
 ::-webkit-scrollbar {

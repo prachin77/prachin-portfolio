@@ -29,40 +29,34 @@ const projects = [
 
 export function Summary() {
   const surfaceRef = useRef<HTMLDivElement>(null)
-  const canvasRef = useRef<HTMLCanvasElement>(null)
   const pointer = useRef({ x: 0, y: 0, active: false })
-  const ripples = useRef<Array<{ x: number; y: number; age: number }>>([])
   const frame = useRef<number | null>(null)
   const text = "My engineering philosophy is simple: understand the stack from the ground up. I don't just string together APIs or rely on heavy abstractions. I prefer to build from the metal up—whether that means constructing custom machine learning models from scratch in numpy/PyTorch, managing zero-allocation memory pools in Go, or architecting efficient backend pipelines. My focus is entirely on writing rigorous, highly optimized code that ensures production systems run as cleanly and efficiently as possible."
 
   useEffect(() => {
     const surface = surfaceRef.current
-    const canvas = canvasRef.current
-    if (!surface || !canvas || !window.matchMedia("(pointer: fine)").matches) return
-    const context = canvas.getContext("2d")
-    if (!context) return
-    const resize = () => { const rect = surface.getBoundingClientRect(); const ratio = window.devicePixelRatio || 1; canvas.width = rect.width * ratio; canvas.height = rect.height * ratio; canvas.style.width = `${rect.width}px`; canvas.style.height = `${rect.height}px`; context.setTransform(ratio, 0, 0, ratio, 0, 0) }
-    const draw = () => {
-      const rect = surface.getBoundingClientRect()
-      context.clearRect(0, 0, rect.width, rect.height)
-      const now = performance.now()
-      ripples.current = ripples.current.filter((ripple) => now - ripple.age < 1100)
-      ripples.current.forEach((ripple) => {
-        const progress = (now - ripple.age) / 1100
-        const radius = 20 + progress * 155
-        const opacity = (1 - progress) * 0.22
-        context.beginPath(); context.arc(ripple.x, ripple.y, radius, 0, Math.PI * 2); context.strokeStyle = `rgba(0, 0, 0, ${opacity})`; context.lineWidth = 1; context.stroke()
-        context.beginPath(); context.arc(ripple.x, ripple.y, radius * 0.62, 0, Math.PI * 2); context.strokeStyle = `rgba(0, 0, 0, ${opacity * 0.45})`; context.stroke()
+    if (!surface || !window.matchMedia("(pointer: fine)").matches) return
+    const words = Array.from(surface.querySelectorAll<HTMLElement>("[data-summary-word]"))
+    const render = () => {
+      words.forEach((word) => {
+        const rect = word.getBoundingClientRect()
+        const dx = pointer.current.x - (rect.left - surface.getBoundingClientRect().left + rect.width / 2)
+        const dy = pointer.current.y - (rect.top - surface.getBoundingClientRect().top + rect.height / 2)
+        const distance = Math.hypot(dx, dy)
+        const radius = 180
+        const force = pointer.current.active ? Math.max(0, 1 - distance / radius) : 0
+        const direction = dx >= 0 ? -1 : 1
+        word.style.transform = `translate3d(${direction * force * force * 34}px, 0, 0)`
       })
-      if (pointer.current.active || ripples.current.length) frame.current = requestAnimationFrame(draw); else frame.current = null
+      frame.current = pointer.current.active ? requestAnimationFrame(render) : null
     }
-    const move = (event: PointerEvent) => { const rect = surface.getBoundingClientRect(); pointer.current = { x: event.clientX - rect.left, y: event.clientY - rect.top, active: true }; if (Math.random() > 0.72) ripples.current.push({ x: pointer.current.x, y: pointer.current.y, age: performance.now() }); if (!frame.current) frame.current = requestAnimationFrame(draw) }
-    const leave = () => { pointer.current.active = false; ripples.current.push({ x: pointer.current.x, y: pointer.current.y, age: performance.now() }); if (!frame.current) frame.current = requestAnimationFrame(draw) }
-    resize(); window.addEventListener("resize", resize); surface.addEventListener("pointermove", move); surface.addEventListener("pointerleave", leave)
-    return () => { window.removeEventListener("resize", resize); surface.removeEventListener("pointermove", move); surface.removeEventListener("pointerleave", leave); if (frame.current) cancelAnimationFrame(frame.current) }
+    const move = (event: PointerEvent) => { const rect = surface.getBoundingClientRect(); pointer.current = { x: event.clientX - rect.left, y: event.clientY - rect.top, active: true }; if (!frame.current) frame.current = requestAnimationFrame(render) }
+    const leave = () => { pointer.current.active = false; if (frame.current) cancelAnimationFrame(frame.current); frame.current = null; words.forEach((word) => { word.style.transform = "" }) }
+    surface.addEventListener("pointermove", move); surface.addEventListener("pointerleave", leave)
+    return () => { surface.removeEventListener("pointermove", move); surface.removeEventListener("pointerleave", leave); if (frame.current) cancelAnimationFrame(frame.current) }
   }, [])
 
-  return <section id="summary" className="border-y-2 border-black bg-white py-20 md:py-24"><div className="mx-auto max-w-7xl px-6"><div className="mb-12 flex items-center gap-4 font-mono text-xs tracking-[0.25em] text-gray-500"><span className="h-2 w-2 bg-black" /> PROFILE / FOUNDATIONS</div><div className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16"><div ref={surfaceRef} className="summary-surface relative lg:border-r lg:border-gray-300 lg:pr-16"><canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full" /><p className="relative z-10 max-w-3xl cursor-default font-mono text-xl font-light leading-relaxed tracking-tight text-gray-900 md:text-2xl">{text}</p></div><article id="education" className="border border-gray-300 bg-gray-50 p-7 md:p-8"><div className="mb-8 flex flex-wrap justify-between gap-3 font-mono text-xs text-gray-500"><span>2022 — 2026</span><span>GANPAT UNIVERSITY · INDIA</span></div><h3 className="font-mono text-xl font-bold leading-snug">B.TECH IN COMPUTER SCIENCE &amp; ENGINEERING</h3><p className="mt-4 font-mono text-sm leading-relaxed text-gray-600">Specialization in Big Data Analytics, with a focus on machine learning, data systems, and the backend foundations that bring intelligent products into production.</p></article></div></div></section>
+  return <section id="summary" className="border-y-2 border-black bg-white py-20 md:py-24"><div className="mx-auto max-w-7xl px-6"><div className="mb-12 flex items-center gap-4 font-mono text-xs tracking-[0.25em] text-gray-500"><span className="h-2 w-2 bg-black" /> PROFILE / FOUNDATIONS</div><div className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16"><div ref={surfaceRef} className="summary-surface relative lg:border-r lg:border-gray-300 lg:pr-16"><p className="relative z-10 max-w-3xl cursor-default font-mono text-xl font-light leading-relaxed tracking-tight text-gray-900 md:text-2xl">{text.split(" ").map((word, index) => <span key={`${word}-${index}`} data-summary-word className="summary-word">{word}{index < text.split(" ").length - 1 ? " " : ""}</span>)}</p></div><article id="education" className="border border-gray-300 bg-gray-50 p-7 md:p-8"><div className="mb-8 flex flex-wrap justify-between gap-3 font-mono text-xs text-gray-500"><span>2022 — 2026</span><span>GANPAT UNIVERSITY · INDIA</span></div><h3 className="font-mono text-xl font-bold leading-snug">B.TECH IN COMPUTER SCIENCE &amp; ENGINEERING</h3><p className="mt-4 font-mono text-sm leading-relaxed text-gray-600">Specialization in Big Data Analytics, with a focus on machine learning, data systems, and the backend foundations that bring intelligent products into production.</p></article></div></div></section>
 }
 
 export default function PortfolioSections() {
