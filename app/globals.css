@@ -44,9 +44,8 @@ body {
 @keyframes entryExit { 0% { opacity: 1; transform: translateY(0); } 70% { opacity: .4; } 100% { opacity: 0; visibility: hidden; transform: translateY(-1rem); } }
 @media (prefers-reduced-motion: reduce) { .boot-sequence { display: none; } }
 
-.summary-surface { isolation: isolate; }
-.summary-word { display: inline-block; will-change: transform; transition: transform 160ms cubic-bezier(.22,1,.36,1); }
-@media (prefers-reduced-motion: reduce), (pointer: coarse) { .summary-word { transform: none !important; } }
+.summary-copy { font-family: "Courier New", Courier, monospace; }
+.summary-copy h3 { font-family: "Courier New", Courier, monospace; }
 
 /* Custom scrollbar */
 ::-webkit-scrollbar {
