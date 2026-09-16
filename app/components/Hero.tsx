@@ -117,12 +117,12 @@ export default function Hero() {
         <div className="absolute top-1/2 left-10 w-8 h-8 border border-black opacity-10 rotate-45"></div>
       </div>
 
-      <div className="relative z-10 text-center max-w-6xl mx-auto px-6 pb-16">
-        <div className="mb-20 flex justify-center">
-          <div className="relative w-96 h-96" style={{ transform: `scale(${pulseScale})` }}>
+      <div className="relative z-10 text-center max-w-6xl mx-auto px-6 pb-8 pt-8">
+        <div className="mb-5 flex translate-y-7 justify-center">
+          <div className="relative h-56 w-56 md:h-64 md:w-64" style={{ transform: `scale(${pulseScale})` }}>
             <svg
-              width="384"
-              height="384"
+              width="256"
+              height="256"
               viewBox="0 0 384 384"
               className="absolute inset-0"
               style={{ transform: `rotate(${rotation}deg)` }}
@@ -230,8 +230,8 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="mb-12">
-          <h1 className="text-8xl font-light tracking-wider mb-6 font-mono">
+        <div className="mb-8">
+          <h1 className="text-6xl font-light tracking-wider mb-4 font-mono md:text-8xl">
             PRACHIN <span className="font-bold pl-4">NAYAK</span>
           </h1>
           <div className="w-40 h-px bg-black mx-auto mb-8 relative">

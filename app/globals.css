@@ -44,8 +44,8 @@ body {
 @keyframes entryExit { 0% { opacity: 1; transform: translateY(0); } 70% { opacity: .4; } 100% { opacity: 0; visibility: hidden; transform: translateY(-1rem); } }
 @media (prefers-reduced-motion: reduce) { .boot-sequence { display: none; } }
 
-.summary-copy { font-family: "Courier New", Courier, monospace; }
-.summary-copy h3 { font-family: "Courier New", Courier, monospace; }
+.summary-copy { font-family: var(--font-inter); }
+.summary-copy h3 { font-family: var(--font-mono); }
 
 /* Custom scrollbar */
 ::-webkit-scrollbar {
