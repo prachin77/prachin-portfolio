@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import type { ReactNode } from "react"
 
 const projects = [
@@ -30,6 +30,7 @@ const projects = [
 export function Summary() {
   const [activePoint, setActivePoint] = useState(0)
   const [isLoading, setIsLoading] = useState(false)
+  const [scrambledText, setScrambledText] = useState("")
   const points = [
     { title: "WHO I AM", text: "I am an AI/ML and backend engineer who enjoys understanding systems from the ground up and turning complex ideas into dependable software." },
     { title: "WHAT I DO", text: "I build production-focused machine learning models, scalable backend services, and efficient infrastructure using Python, PyTorch, Go, and modern cloud tooling." },
@@ -40,13 +41,23 @@ export function Summary() {
   const revealNextPoint = () => {
     if (isLoading) return
     setIsLoading(true)
-    window.setTimeout(() => {
-      setActivePoint((current) => (current + 1) % points.length)
-      setIsLoading(false)
-    }, 420)
+    const nextPoint = points[(activePoint + 1) % points.length]
+    const characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+    let frame = 0
+    const scramble = window.setInterval(() => {
+      frame += 1
+      const revealed = Math.floor((frame / 8) * nextPoint.text.length)
+      setScrambledText(nextPoint.text.split("").map((character, index) => index < revealed ? character : character === " " ? " " : characters[Math.floor(Math.random() * characters.length)]).join(""))
+      if (frame >= 8) {
+        window.clearInterval(scramble)
+        setActivePoint((current) => (current + 1) % points.length)
+        setScrambledText("")
+        setIsLoading(false)
+      }
+    }, 55)
   }
 
-  return <section id="summary" className="border-y border-gray-200 bg-white py-16 md:py-20"><div className="mx-auto max-w-7xl px-6"><div className="mb-8 flex items-center gap-4 font-mono text-xs tracking-[0.2em] text-gray-400"><span className="h-2 w-2 bg-black" /> PROFILE / FOUNDATIONS</div><div className="grid items-start gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14"><div className="summary-panel" onMouseEnter={revealNextPoint} onFocus={revealNextPoint} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") revealNextPoint() }} tabIndex={0} role="button" aria-label="Show next profile point" aria-live="polite"><div className="grid min-h-56 grid-cols-[2.25rem_1fr] gap-4"><span className="pt-1 text-sm text-gray-400">0{activePoint + 1}</span><div className={isLoading ? "summary-loading" : ""}><h3 className="summary-copy mb-3 text-sm font-bold tracking-[0.16em]">{isLoading ? "LOADING" : point.title}</h3><p className="summary-copy text-[0.95rem] leading-[1.8] text-gray-700 md:text-base">{isLoading ? "RETRIEVING PROFILE SIGNAL..." : point.text}</p></div></div><p className="summary-copy mt-8 text-[0.68rem] tracking-[0.16em] text-gray-400">HOVER TO ROTATE · {activePoint + 1}/4</p></div><article id="education" className="self-start border border-gray-200 bg-gray-50 p-6 md:p-7"><div className="mb-8 flex flex-wrap justify-between gap-3 font-mono text-xs text-gray-500"><span>2022 — 2026</span><span>GANPAT UNIVERSITY · INDIA</span></div><h3 className="font-mono text-xl font-bold leading-snug">B.TECH IN COMPUTER SCIENCE &amp; ENGINEERING</h3><p className="mt-4 font-mono text-sm leading-relaxed text-gray-600">Specialization in Big Data Analytics, with a focus on machine learning, deep learning, and artificial intelligence foundations that bring intelligent products into production.</p></article></div></div></section>
+  return <section id="summary" className="bg-white py-16 md:py-20"><div className="mx-auto max-w-7xl px-6"><div className="mb-8 flex items-center gap-4 font-mono text-xs tracking-[0.2em] text-gray-400"><span className="h-2 w-2 bg-black" /> PROFILE / FOUNDATIONS</div><div className="grid items-start gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14"><div className="summary-panel" onMouseEnter={revealNextPoint} onFocus={revealNextPoint} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") revealNextPoint() }} tabIndex={0} role="button" aria-label="Show next profile point" aria-live="polite"><div className="grid grid-cols-[2.25rem_1fr] gap-4"><span className="pt-1 text-sm text-gray-400">0{activePoint + 1}</span><div className={isLoading ? "summary-loading" : ""}><h3 className="summary-copy mb-3 text-sm font-bold tracking-[0.16em]">{isLoading ? "LOADING" : point.title}</h3><p className="summary-copy max-w-2xl text-[0.95rem] leading-[1.8] text-gray-700 md:text-base">{isLoading ? scrambledText : point.text}</p></div></div></div><article id="education" className="self-start border border-gray-200 bg-gray-50 p-6 md:p-7"><div className="mb-8 flex flex-wrap justify-between gap-3 font-mono text-xs text-gray-500"><span>2022 — 2026</span><span>GANPAT UNIVERSITY · INDIA</span></div><h3 className="font-mono text-xl font-bold leading-snug">B.TECH IN COMPUTER SCIENCE &amp; ENGINEERING</h3><p className="mt-4 font-mono text-sm leading-relaxed text-gray-600">Specialization in Big Data Analytics, with a focus on machine learning, deep learning, and artificial intelligence foundations that bring intelligent products into production.</p></article></div></div></section>
 }
 
 export default function PortfolioSections() {
@@ -92,7 +103,7 @@ export default function PortfolioSections() {
   )
 }
 
-function AchievementCard({ item, number, id, openAchievement, setOpenAchievement }: { item: { title: string; description: string }; number: number; id: string; openAchievement: string | null; setOpenAchievement: (id: string | null) => void }) { const isOpen = openAchievement === id; return <article className="flex h-28 border border-gray-700 p-6 font-mono hover:border-white"><div className="flex items-start justify-between gap-4"><div className="flex gap-4 text-sm"><span className="text-gray-500">0{number}</span><h3>{item.title}</h3></div><button type="button" aria-expanded={isOpen} aria-label={`${isOpen ? "Hide" : "Show"} ${item.title} description`} onClick={() => setOpenAchievement(isOpen ? null : id)} className="flex h-7 w-7 shrink-0 items-center justify-center border border-gray-500 bg-black text-lg leading-none text-white transition-colors hover:bg-white hover:text-black">{isOpen ? "−" : "+"}</button></div>{isOpen && <p className="mt-6 border-t border-gray-700 pt-5 text-sm leading-relaxed text-gray-300">{item.description}</p>}</article> }
+function AchievementCard({ item, number, id, openAchievement, setOpenAchievement }: { item: { title: string; description: string }; number: number; id: string; openAchievement: string | null; setOpenAchievement: (id: string | null) => void }) { const isOpen = openAchievement === id; return <article className={`border border-gray-700 p-6 font-mono transition-colors hover:border-white ${isOpen ? "min-h-56" : "min-h-28"}`}><div className="flex items-start justify-between gap-4"><div className="flex min-w-0 gap-4 text-sm"><span className="shrink-0 text-gray-500">0{number}</span><h3 className="leading-relaxed">{item.title}</h3></div><button type="button" aria-expanded={isOpen} aria-label={`${isOpen ? "Hide" : "Show"} ${item.title} description`} onClick={() => setOpenAchievement(isOpen ? null : id)} className="flex h-7 w-7 shrink-0 items-center justify-center border border-gray-500 bg-black text-lg leading-none text-white transition-colors hover:bg-white hover:text-black">{isOpen ? "−" : "+"}</button></div>{isOpen && <p className="mt-6 border-t border-gray-700 pt-5 text-sm leading-relaxed text-gray-300">{item.description}</p>}</article> }
 
-function SectionHeading({ eyebrow, title, inverted = false }: { eyebrow: string; title: string; inverted?: boolean }) { return <div className="mb-16"><p className={`mb-4 font-mono text-xs tracking-[0.25em] ${inverted ? "text-gray-400" : "text-gray-500"}`}>{eyebrow}</p><h2 className="font-mono text-4xl font-light tracking-wider md:text-6xl">{title}</h2><div className={`mt-8 h-px w-32 ${inverted ? "bg-white" : "bg-black"}`} /></div> }
+function SectionHeading({ eyebrow, title, inverted = false }: { eyebrow: string; title: string; inverted?: boolean }) { return <div className="mb-16"><p className={`mb-4 font-mono text-xs tracking-[0.25em] ${inverted ? "text-gray-400" : "text-gray-500"}`}>{eyebrow}</p><h2 className="font-mono text-4xl font-light tracking-wider md:text-6xl">{title}</h2></div> }
 function Experience({ title, company, date, location, children }: { title: string; company: string; date: string; location: string; children: ReactNode }) { return <article className="border-2 border-gray-300 bg-white p-8 hover:border-black"><div className="mb-12 flex justify-between gap-4 font-mono text-xs text-gray-500"><span>{date}</span><span className="text-right">{location}</span></div><h3 className="font-mono text-xl font-bold">{title}</h3><p className="mt-2 font-mono text-sm tracking-widest text-gray-500">{company}</p><p className="mt-8 leading-relaxed text-gray-700">{children}</p></article> }
