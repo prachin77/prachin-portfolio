@@ -38,9 +38,6 @@ body {
 .boot-sequence__mark { margin-bottom: 2rem; font-size: clamp(3rem, 12vw, 10rem); letter-spacing: -.08em; line-height: .85; }
 .boot-sequence__lines { min-height: 5rem; border-top: 1px solid #000; padding-top: 1rem; font-size: .7rem; letter-spacing: .08em; line-height: 2; color: #737373; }
 .boot-sequence__line--active { color: #000; }
-.boot-sequence__progress { height: 1px; margin-top: 1.5rem; background: #d4d4d4; }
-.boot-sequence__progress span { display: block; height: 100%; width: 100%; background: #000; animation: entryProgress 2.5s ease both; transform-origin: left; }
-@keyframes entryProgress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes entryExit { 0% { opacity: 1; transform: translateY(0); } 70% { opacity: .4; } 100% { opacity: 0; visibility: hidden; transform: translateY(-1rem); } }
 @media (prefers-reduced-motion: reduce) { .boot-sequence { display: none; } }
 

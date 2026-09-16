@@ -48,7 +48,6 @@ export default function BootSequence() {
           <p>/ PORTFOLIO / 2026</p>
           <p>/ LOADING SELECTED WORK</p>
         </div>
-        <div className="boot-sequence__progress"><span /></div>
       </div>
     </div>
   )
