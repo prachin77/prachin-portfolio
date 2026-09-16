@@ -85,7 +85,7 @@ export default function Navigation() {
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? "bg-white/95 backdrop-blur-sm border-b border-gray-200" : "bg-transparent"
+        scrolled ? "bg-white/95 backdrop-blur-sm" : "bg-transparent"
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4">
@@ -119,7 +119,7 @@ export default function Navigation() {
                   }`}
                 >
                   {item.label}
-                  {activeSection === item.id && <div className="absolute -bottom-1 left-0 right-0 h-px bg-black"></div>}
+
                 </a>
               ))}
             </div>
