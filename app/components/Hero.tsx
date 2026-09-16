@@ -234,9 +234,7 @@ export default function Hero() {
           <h1 className="text-6xl font-light tracking-wider mb-7 font-mono md:text-8xl">
             PRACHIN <span className="font-bold pl-4">NAYAK</span>
           </h1>
-          <div className="w-40 h-px bg-black mx-auto mb-8 relative">
-            <div className="absolute left-0 top-0 h-full bg-black animate-pulse" style={{ width: "100%" }}></div>
-          </div>
+          <div className="mb-8" aria-hidden="true" />
           <p className="text-2xl font-light tracking-wide text-gray-600 max-w-3xl mx-auto leading-relaxed">
             AI/ML AND BACKEND
             <br />
