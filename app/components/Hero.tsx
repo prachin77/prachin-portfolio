@@ -117,8 +117,8 @@ export default function Hero() {
         <div className="absolute top-1/2 left-10 w-8 h-8 border border-black opacity-10 rotate-45"></div>
       </div>
 
-      <div className="relative z-10 text-center max-w-6xl mx-auto px-6 pb-8 pt-8">
-        <div className="mb-5 flex translate-y-7 justify-center">
+      <div className="relative z-10 mx-auto flex min-h-full max-w-6xl flex-col justify-center px-6 pb-24 pt-20 text-center">
+        <div className="pointer-events-none absolute left-1/2 top-[19%] z-20 flex -translate-x-1/2 justify-center">
           <div className="relative h-56 w-56 md:h-64 md:w-64" style={{ transform: `scale(${pulseScale})` }}>
             <svg
               width="256"
@@ -230,8 +230,8 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="mb-8">
-          <h1 className="text-6xl font-light tracking-wider mb-4 font-mono md:text-8xl">
+        <div className="relative z-10 mb-10 pt-20">
+          <h1 className="text-6xl font-light tracking-wider mb-7 font-mono md:text-8xl">
             PRACHIN <span className="font-bold pl-4">NAYAK</span>
           </h1>
           <div className="w-40 h-px bg-black mx-auto mb-8 relative">
@@ -270,16 +270,16 @@ export default function Hero() {
             <div className="text-xs text-gray-500 font-mono">REQ/MIN</div>
           </div>
           <div className="text-center">
-            <div className="text-3xl font-mono font-bold">{"42s"}</div>
-            <div className="text-xs text-gray-500 font-mono">REPO SCAN</div>
+            <div className="text-3xl font-mono font-bold">10.8M</div>
+            <div className="text-xs text-gray-500 font-mono">PARAMETERS</div>
+          </div>
+          <div className="text-center">
+            <div className="text-3xl font-mono font-bold">6</div>
+            <div className="text-xs text-gray-500 font-mono">AI AGENTS</div>
           </div>
           <div className="text-center">
             <div className="text-3xl font-mono font-bold">10K+</div>
             <div className="text-xs text-gray-500 font-mono">CONNECTIONS</div>
-          </div>
-          <div className="text-center">
-            <div className="text-3xl font-mono font-bold">6 AGENTS</div>
-            <div className="text-xs text-gray-500 font-mono">REPOJUDGE</div>
           </div>
         </div>
       </div>

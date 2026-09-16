@@ -46,6 +46,8 @@ body {
 
 .summary-copy { font-family: var(--font-inter); }
 .summary-copy h3 { font-family: var(--font-mono); }
+.summary-loading { animation: summarySignal 420ms ease-in-out both; }
+@keyframes summarySignal { 0% { opacity: .35; transform: translateY(3px); } 100% { opacity: 1; transform: translateY(0); } }
 
 /* Custom scrollbar */
 ::-webkit-scrollbar {

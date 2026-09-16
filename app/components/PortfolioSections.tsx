@@ -28,20 +28,36 @@ const projects = [
 ]
 
 export function Summary() {
+  const [activePoint, setActivePoint] = useState(0)
+  const [isLoading, setIsLoading] = useState(false)
   const points = [
     { title: "WHO I AM", text: "I am an AI/ML and backend engineer who enjoys understanding systems from the ground up and turning complex ideas into dependable software." },
     { title: "WHAT I DO", text: "I build production-focused machine learning models, scalable backend services, and efficient infrastructure using Python, PyTorch, Go, and modern cloud tooling." },
     { title: "WHAT INTERESTS ME", text: "My interests lie in deep learning, language models, system design, performance optimization, and the engineering details that make intelligent products reliable." },
     { title: "HOW I CONTRIBUTE", text: "I contribute through rigorous problem-solving, clean and highly optimized code, practical architecture decisions, and a strong focus on building systems that work in the real world." },
   ]
+  const point = points[activePoint]
+  const revealNextPoint = () => {
+    if (isLoading) return
+    setIsLoading(true)
+    window.setTimeout(() => {
+      setActivePoint((current) => { const choices = points.map((_, index) => index).filter((index) => index !== current); return choices[Math.floor(Math.random() * choices.length)] })
+      setIsLoading(false)
+    }, 420)
+  }
 
-  return <section id="summary" className="border-y-2 border-black bg-white py-20 md:py-24"><div className="mx-auto max-w-7xl px-6"><div className="mb-10 flex items-center gap-4 font-mono text-xs tracking-[0.2em] text-gray-400"><span className="h-2 w-2 bg-black" /> PROFILE / FOUNDATIONS</div><div className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16"><div className="lg:border-r lg:border-gray-200 lg:pr-12"><ol className="summary-copy max-w-3xl space-y-6 text-[0.92rem] leading-[1.75] text-gray-700 md:text-base">{points.map((point, index) => <li key={point.title} className="grid grid-cols-[2.25rem_1fr] gap-4"><span className="pt-1 text-sm text-gray-500">0{index + 1}</span><div><h3 className="mb-2 text-sm font-bold tracking-[0.16em]">{point.title}</h3><p>{point.text}</p></div></li>)}</ol></div><article id="education" className="self-start border border-gray-200 bg-gray-50 p-6 md:p-7"><div className="mb-8 flex flex-wrap justify-between gap-3 font-mono text-xs text-gray-500"><span>2022 — 2026</span><span>GANPAT UNIVERSITY · INDIA</span></div><h3 className="font-mono text-xl font-bold leading-snug">B.TECH IN COMPUTER SCIENCE &amp; ENGINEERING</h3><p className="mt-4 font-mono text-sm leading-relaxed text-gray-600">Specialization in Big Data Analytics, with a focus on machine learning, data systems, and the backend foundations that bring intelligent products into production.</p></article></div></div></section>
+  return <section id="summary" className="border-y border-gray-200 bg-white py-16 md:py-20"><div className="mx-auto max-w-7xl px-6"><div className="mb-8 flex items-center gap-4 font-mono text-xs tracking-[0.2em] text-gray-400"><span className="h-2 w-2 bg-black" /> PROFILE / FOUNDATIONS</div><div className="grid items-start gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14"><div className="summary-panel lg:border-r lg:border-gray-200 lg:pr-12" onMouseEnter={revealNextPoint} onFocus={revealNextPoint} tabIndex={0} aria-live="polite"><div className="grid min-h-56 grid-cols-[2.25rem_1fr] gap-4"><span className="pt-1 text-sm text-gray-400">0{activePoint + 1}</span><div className={isLoading ? "summary-loading" : ""}><h3 className="summary-copy mb-3 text-sm font-bold tracking-[0.16em]">{isLoading ? "LOADING" : point.title}</h3><p className="summary-copy text-[0.95rem] leading-[1.8] text-gray-700 md:text-base">{isLoading ? "RETRIEVING PROFILE SIGNAL..." : point.text}</p></div></div><p className="summary-copy mt-8 text-[0.68rem] tracking-[0.16em] text-gray-400">HOVER TO ROTATE · {activePoint + 1}/4</p></div><article id="education" className="self-start border border-gray-200 bg-gray-50 p-6 md:p-7"><div className="mb-8 flex flex-wrap justify-between gap-3 font-mono text-xs text-gray-500"><span>2022 — 2026</span><span>GANPAT UNIVERSITY · INDIA</span></div><h3 className="font-mono text-xl font-bold leading-snug">B.TECH IN COMPUTER SCIENCE &amp; ENGINEERING</h3><p className="mt-4 font-mono text-sm leading-relaxed text-gray-600">Specialization in Big Data Analytics, with a focus on machine learning, deep learning, and artificial intelligence foundations that bring intelligent products into production.</p></article></div></div></section>
 }
 
 export default function PortfolioSections() {
   const [activeProject, setActiveProject] = useState(0)
   const [openAchievement, setOpenAchievement] = useState<string | null>(null)
-  const skills = ["GO", "PYTHON", "C/C++", "LINUX", "NUMPY", "PYTORCH", "TENSORFLOW", "LORA", "SFT", "PEFT", "FINE-TUNING", "MACHINE LEARNING", "AWS", "DOCKER", "RAG", "LLMs", "VECTOR DB"]
+  const skillGroups = [
+    { title: "LANGUAGES & DATABASES", items: ["GO", "PYTHON", "C/C++", "MYSQL", "MONGODB", "SQLITE", "HIVE", "FIREBASE"] },
+    { title: "LIBRARIES / FRAMEWORKS", items: ["FASTAPI", "FLASK", "PYTORCH", "PANDAS", "NUMPY", "MATPLOTLIB", "LANGCHAIN"] },
+    { title: "DEVELOPER TOOLS", items: ["GIT", "LINUX", "AWS", "DOCKER", "POSTMAN"] },
+    { title: "AI / ML", items: ["RAG", "LLMs", "VECTOR DB", "LORA", "PEFT", "SFT", "HUGGINGFACE"] },
+  ]
 
   return (
     <>
@@ -64,7 +80,7 @@ export default function PortfolioSections() {
           </div>
         </div>
       </section>
-      <section id="skills" className="border-y-2 border-black bg-gray-50 py-24"><div className="mx-auto max-w-7xl px-6"><SectionHeading eyebrow="04 / TOOLCHAIN" title="TECHNICAL CAPABILITY" /><div className="flex flex-wrap gap-3">{skills.map((skill) => <span key={skill} className="border border-black px-4 py-3 font-mono text-sm hover:bg-black hover:text-white">{skill}</span>)}</div></div></section>
+      <section id="skills" className="border-y-2 border-black bg-gray-50 py-24"><div className="mx-auto max-w-7xl px-6"><SectionHeading eyebrow="04 / TOOLCHAIN" title="TECHNICAL CAPABILITY" /><div className="grid gap-8 md:grid-cols-2">{skillGroups.map((group) => <div key={group.title} className="border border-gray-300 bg-white p-6"><h3 className="mb-5 font-mono text-xs tracking-[0.18em] text-gray-500">{group.title}</h3><div className="flex flex-wrap gap-2">{group.items.map((skill) => <span key={skill} className="border border-gray-300 px-3 py-2 font-mono text-xs transition-colors hover:bg-black hover:text-white">{skill}</span>)}</div></div>)}</div></div></section>
       <section id="achievements" className="bg-black py-28 text-white"><div className="mx-auto max-w-7xl px-6"><SectionHeading eyebrow="05 / ACHIEVEMENTS" title="SIGNAL ACQUIRED" inverted /><div className="flex flex-col gap-4 md:flex-row md:items-start"><div className="flex min-w-0 flex-1 flex-col gap-4">{[
         { title: "NATIONAL FINALISTS — IBM NATIONAL HACKATHON 2025 · BENGALURU", description: "Cleared the coding round among 6,000+ candidates across India, earning finalist status. I then led my team through the national finals. Seeing my strong communication skills, IBM selected me as a testimonial speaker to address 500+ people and nearly 50 industry veterans from around the world." },
         { title: "IBM SWAP CODE COMPETITION 2022 — 2ND POSITION", description: "Refactored complex architectures under tight time constraints and built reliable logic around an unknown code environment and problem statement." },
