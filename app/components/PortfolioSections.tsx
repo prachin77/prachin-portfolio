@@ -65,9 +65,9 @@ export default function PortfolioSections() {
   const [openAchievement, setOpenAchievement] = useState<string | null>(null)
   const skillGroups = [
     { title: "LANGUAGES & DATABASES", items: ["GO", "PYTHON", "C/C++", "MYSQL", "MONGODB", "SQLITE", "HIVE", "FIREBASE"] },
-    { title: "LIBRARIES / FRAMEWORKS", items: ["FASTAPI", "FLASK", "PYTORCH", "PANDAS", "NUMPY", "MATPLOTLIB", "LANGCHAIN"] },
+    { title: "LIBRARIES / FRAMEWORKS", items: ["FASTAPI", "FLASK", "PYTORCH", "PANDAS", "NUMPY", "MATPLOTLIB", "SMOLAGENTS", "LLAMAINDEX", "LANGGRAPH"] },
     { title: "DEVELOPER TOOLS", items: ["GIT", "LINUX", "AWS", "DOCKER", "POSTMAN"] },
-    { title: "AI / ML", items: ["RAG", "LLMs", "VECTOR DB", "LORA", "PEFT", "SFT", "HUGGINGFACE"] },
+    { title: "AI / ML", items: ["LLMs", "RAG PIPELINES", "TRANSFORMER MODELS", "LORA/QLORA", "PEFT", "SFT", "PYTORCH", "HUGGING FACE", "MODEL EVALUATION", "LANGFUSE"] },
   ]
 
   return (
