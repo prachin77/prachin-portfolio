@@ -264,20 +264,20 @@ export default function Hero() {
 
         <div className="grid grid-cols-4 gap-8 max-w-2xl mx-auto">
           <div className="text-center">
-            <div className="text-3xl font-mono font-bold">500K+</div>
-            <div className="text-xs text-gray-500 font-mono">REQ/MIN</div>
+            <div className="text-3xl font-mono font-bold">PYTHON</div>
+            <div className="text-xs text-gray-500 font-mono">DEFAULT LANGUAGE</div>
           </div>
           <div className="text-center">
-            <div className="text-3xl font-mono font-bold">10.8M</div>
-            <div className="text-xs text-gray-500 font-mono">PARAMETERS</div>
+            <div className="text-3xl font-mono font-bold">GO</div>
+            <div className="text-xs text-gray-500 font-mono">WHEN SPEED MATTERS</div>
           </div>
           <div className="text-center">
-            <div className="text-3xl font-mono font-bold">6</div>
-            <div className="text-xs text-gray-500 font-mono">AI AGENTS</div>
+            <div className="text-3xl font-mono font-bold">LLM</div>
+            <div className="text-xs text-gray-500 font-mono">CURRENT OBSESSION</div>
           </div>
           <div className="text-center">
-            <div className="text-3xl font-mono font-bold">10K+</div>
-            <div className="text-xs text-gray-500 font-mono">CONNECTIONS</div>
+            <div className="text-3xl font-mono font-bold">99.9%</div>
+            <div className="text-xs text-gray-500 font-mono">CURIOSITY UPTIME</div>
           </div>
         </div>
       </div>
