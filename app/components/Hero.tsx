@@ -240,7 +240,7 @@ export default function Hero() {
             <br />
             <span className="font-mono text-lg">SCALABLE INFRASTRUCTURE • AI SYSTEMS • HIGH PERFORMANCE</span>
           </p>
-          <a href="https://drive.google.com/file/d/1qJw3XVv1ZeZX99zGuq-NWsyWsW78rfdq/view?usp=sharing" target="_blank" rel="noreferrer" className="mx-auto mt-8 inline-flex border-2 border-black bg-black px-8 py-3 font-mono text-sm tracking-[0.18em] text-white transition-colors hover:bg-white hover:text-black">VIEW RESUME ↗</a>
+          <a href="https://drive.google.com/file/d/1Jy6SrvjftP07GfxpY8ATSKA2AJGpiGYE/view?usp=sharing" target="_blank" rel="noreferrer" className="mx-auto mt-8 inline-flex border-2 border-black bg-black px-8 py-3 font-mono text-sm tracking-[0.18em] text-white transition-colors hover:bg-white hover:text-black">VIEW RESUME ↗</a>
         </div>
 
         <div className="flex justify-center space-x-16 text-sm font-mono mb-12">

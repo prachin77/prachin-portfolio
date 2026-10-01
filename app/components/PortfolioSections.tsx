@@ -5,16 +5,23 @@ import type { ReactNode } from "react"
 
 const projects = [
   {
+    name: "GAIA AGENT",
+    stack: "LANGGRAPH · GROQ · GEMINI · GRADIO · PYTHON",
+    description: "Autonomous multimodal ReAct benchmark system orchestrating 7 deterministic tools for sandboxed Python, Excel parsing, web search, scraping, and YouTube API workflows. Combined Groq, Whisper, and Gemini routing with payload pruning and deterministic answer normalization to achieve a 30% exact-match GAIA score and rank #5,968 globally on Hugging Face.",
+    metric: "30% EXACT-MATCH · GAIA CERTIFIED",
+    github: "https://github.com/prachin77/GAIA-Benchmark-System",
+  },
+  {
     name: "10.8M PARAMETER TRANSFORMER",
     stack: "PYTORCH · CUDA · DEEP LEARNING · PYTHON",
-    description: "Built a decoder-only Transformer from scratch with 6 multi-head attention layers, causal masking, Pre-LayerNorm residuals, and autoregressive generation over 80M+ tokens.",
+    description: "Built a 10.8M-parameter decoder-only Transformer from scratch in PyTorch with 6 multi-head attention layers, causal masking, Pre-LayerNorm residuals, and autoregressive generation over 80M+ tokens.",
     metric: "LOSS 4.53 → 0.48",
     github: "https://github.com/prachin77/LLM",
   },
   {
     name: "REPOJUDGE",
-    stack: "PYTHON · LANGGRAPH · FASTAPI · DOCKER · REACT",
-    description: "Autonomous multi-agent code due diligence system coordinating 6 specialized agents and deterministic AST, security, complexity, and test tooling.",
+    stack: "PYTHON · LANGGRAPH · FASTAPI · DOCKER · GROQ · REACT",
+    description: "Autonomous multi-agent code due diligence system coordinating 6 specialized agents with deterministic AST, Ruff, Radon, Pytest, and Bandit tooling, cutting scan latency from 140 seconds to 42 seconds.",
     metric: "SCAN LATENCY -65%",
     github: "https://github.com/prachin77/hack-micro1",
   },
