@@ -80,17 +80,6 @@ export default function PortfolioSections() {
   return (
     <>
       <Summary />
-      <section id="beyond-academics" className="bg-gray-50 py-28">
-        <div className="mx-auto max-w-7xl px-6">
-          <SectionHeading eyebrow="02 / BEYOND ACADEMICS" title="TREE OF LIFE" />
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-            <LifeCard number="01" title="CRICKET" description="The game I return to for instinct, patience, and the occasional impossible shot." />
-            <LifeCard number="02" title="HOBBIES" description="Collecting new interests, chasing good conversations, and making room for curiosity outside the screen." />
-            <LifeCard number="03" title="TRAVEL" description="Finding unfamiliar places, different perspectives, and stories worth carrying back home." />
-            <LifeCard number="04" title="READING" description="Following ideas across people, disciplines, and the quiet hours when most good questions begin." />
-          </div>
-        </div>
-      </section>
       <section id="experience" className="bg-gray-50 py-28">
         <div className="mx-auto max-w-7xl px-6">
           <SectionHeading eyebrow="02 / EXPERIENCE" title="SYSTEMS IN PRODUCTION" />
@@ -116,7 +105,18 @@ export default function PortfolioSections() {
       ].map((item, index) => <AchievementCard key={item.title} item={item} number={index === 0 ? 1 : 3} id={`achievement-${index === 0 ? 1 : 3}`} openAchievement={openAchievement} setOpenAchievement={setOpenAchievement} />)}</div><div className="flex min-w-0 flex-1 flex-col gap-4">{[
         { title: "AMD AI CONTEST 2026 — 43RD RANK NATIONWIDE", description: "Secured the 43rd rank nationwide, placing in the top 0.5% out of 10,000+ participants in Bangalore. Optimized edge-AI inference pipelines while managing strict memory overheads for efficient model deployment." },
         { title: "IBM SDE ROLE — FINAL ROUND", description: "Cleared every technical round from coding through the interview stages, demonstrating the technical rigor required to reach IBM’s final SDE interview round." },
-      ].map((item, index) => <AchievementCard key={item.title} item={item} number={index === 0 ? 2 : 4} id={`achievement-${index === 0 ? 2 : 4}`} openAchievement={openAchievement} setOpenAchievement={setOpenAchievement} />)}</div></div></div></section>
+      ].map((item, index) => <AchievementCard key={item.title} item={item} number={index === 0 ? 2 : 4} id={`achievement-${index === 0 ? 2 : 4}`} openAchievement={openAchievement} setOpenAchievement={setOpenAchievement} />)}</div></div></div>      </section>
+      <section id="beyond-academics" className="bg-gray-50 py-28">
+        <div className="mx-auto max-w-7xl px-6">
+          <SectionHeading eyebrow="06 / BEYOND ACADEMICS" title="TREE OF LIFE" />
+          <div className="max-w-4xl border-l border-gray-300 pl-6 font-mono md:pl-10">
+            <LifeTreeItem number="01" title="CRICKET" description="The game I return to for instinct, patience, and the occasional impossible shot." />
+            <LifeTreeItem number="02" title="HOBBIES" description="Collecting new interests, chasing good conversations, and making room for curiosity outside the screen." />
+            <LifeTreeItem number="03" title="TRAVEL" description="Finding unfamiliar places, different perspectives, and stories worth carrying back home." />
+            <LifeTreeItem number="04" title="READING" description="Following ideas across people, disciplines, and the quiet hours when most good questions begin." />
+          </div>
+        </div>
+      </section>
     </>
   )
 }
@@ -124,5 +124,5 @@ export default function PortfolioSections() {
 function AchievementCard({ item, number, id, openAchievement, setOpenAchievement }: { item: { title: string; description: string }; number: number; id: string; openAchievement: string | null; setOpenAchievement: (id: string | null) => void }) { const isOpen = openAchievement === id; return <article className={`border border-gray-700 p-6 font-mono transition-colors hover:border-white ${isOpen ? "min-h-56" : "min-h-28"}`}><div className="flex items-start justify-between gap-4"><div className="flex min-w-0 gap-4 text-sm"><span className="shrink-0 text-gray-500">0{number}</span><h3 className="leading-relaxed">{item.title}</h3></div><button type="button" aria-expanded={isOpen} aria-label={`${isOpen ? "Hide" : "Show"} ${item.title} description`} onClick={() => setOpenAchievement(isOpen ? null : id)} className="flex h-7 w-7 shrink-0 items-center justify-center border border-gray-500 bg-black text-lg leading-none text-white transition-colors hover:bg-white hover:text-black">{isOpen ? "−" : "+"}</button></div>{isOpen && <p className="mt-6 border-t border-gray-700 pt-5 text-sm leading-relaxed text-gray-300">{item.description}</p>}</article> }
 
 function SectionHeading({ eyebrow, title, inverted = false }: { eyebrow: string; title: string; inverted?: boolean }) { return <div className="mb-16"><p className={`mb-4 font-mono text-xs tracking-[0.25em] ${inverted ? "text-gray-400" : "text-gray-500"}`}>{eyebrow}</p><h2 className="font-mono text-4xl font-light tracking-wider md:text-6xl">{title}</h2></div> }
-function LifeCard({ number, title, description }: { number: string; title: string; description: string }) { return <article className="border border-gray-300 bg-white p-6 transition-colors hover:border-black"><div className="mb-16 font-mono text-xs text-gray-400">{number}</div><h3 className="font-mono text-lg font-bold tracking-wider">{title}</h3><p className="mt-5 text-sm leading-relaxed text-gray-600">{description}</p></article> }
+function LifeTreeItem({ number, title, description }: { number: string; title: string; description: string }) { const [isOpen, setIsOpen] = useState(false); return <div className="relative border-b border-gray-300 last:border-b-0"><span className="absolute -left-[2.05rem] top-7 h-px w-6 bg-gray-300 md:-left-[2.55rem] md:w-8" /><button type="button" aria-expanded={isOpen} onClick={() => setIsOpen((open) => !open)} className="flex w-full items-center justify-between gap-6 py-6 text-left transition-colors hover:bg-white/70"><span className="flex items-center gap-5"><span className="text-xs text-gray-400">{number}</span><span className="text-lg tracking-[0.16em] md:text-xl">{title}</span></span><span className="flex h-7 w-7 shrink-0 items-center justify-center border border-gray-400 text-lg leading-none">{isOpen ? "−" : "+"}</span></button>{isOpen && <div className="ml-10 max-w-2xl pb-7 pr-8 text-sm leading-7 text-gray-600 md:text-base">{description}</div>}</div> }
 function Experience({ title, company, date, location, children }: { title: string; company: string; date: string; location: string; children: ReactNode }) { return <article className="border-2 border-gray-300 bg-white p-8 hover:border-black"><div className="mb-12 flex justify-between gap-4 font-mono text-xs text-gray-500"><span>{date}</span><span className="text-right">{location}</span></div><h3 className="font-mono text-xl font-bold">{title}</h3><p className="mt-2 font-mono text-sm tracking-widest text-gray-500">{company}</p><p className="mt-8 leading-relaxed text-gray-700">{children}</p></article> }
