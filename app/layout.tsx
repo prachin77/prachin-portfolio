@@ -25,7 +25,7 @@ export const viewport: Viewport = {
 }
 
 export const metadata: Metadata = {
-  title: "Prachin Nayak — AI/ML & Backend Engineer",
+  title: "Prachin Nayak — AI/ML",
   description:
     "Portfolio of Prachin Nayak — AI/ML and backend engineer building speech models, agentic systems, and scalable infrastructure.",
   keywords:
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   },
   robots: "index, follow",
   openGraph: {
-    title: "Prachin Nayak — AI/ML & Backend Engineer",
+    title: "Prachin Nayak — AI/ML",
     description:
       "AI/ML and backend engineering portfolio of Prachin Nayak — speech models, agentic systems, and scalable infrastructure.",
     type: "website",
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Prachin Nayak — AI/ML & Backend Engineer",
+    title: "Prachin Nayak — AI/ML",
     description:
       "AI/ML and backend engineering portfolio of Prachin Nayak — speech models, agentic systems, and scalable infrastructure.",
   },
