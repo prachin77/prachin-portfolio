@@ -264,37 +264,22 @@ button {
   transform: scale(0.4);
 }
 
-.cursor-ring {
+.cursor-hand {
   position: absolute;
   top: 0;
   left: 0;
-  width: 38px;
-  height: 38px;
-  margin: -19px 0 0 -19px;
-  border: 1.5px solid #2f6bff;
-  border-radius: 9999px;
-  background: rgba(47, 107, 255, 0.12);
   opacity: 0;
-  transform: scale(0.2);
+  transform: translate(-7px, -2px) scale(0.78);
+  transform-origin: 7px 2px;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.25));
   transition:
-    transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
-    opacity 0.2s;
+    transform 0.2s ease,
+    opacity 0.16s ease;
 }
 
-.cursor-dot.is-link .cursor-ring {
+.cursor-dot.is-link .cursor-hand {
   opacity: 1;
-  transform: scale(1);
-  animation: cursor-pulse 1.6s ease-in-out infinite;
-}
-
-@keyframes cursor-pulse {
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 rgba(47, 107, 255, 0.35);
-  }
-  50% {
-    box-shadow: 0 0 0 6px rgba(47, 107, 255, 0);
-  }
+  transform: translate(-7px, -2px) scale(1);
 }
 
 body.live-cursor,
@@ -309,8 +294,8 @@ body.live-cursor * {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cursor-dot.is-link .cursor-ring {
-    animation: none;
+  .cursor-hand {
+    transition: none;
   }
 }
 

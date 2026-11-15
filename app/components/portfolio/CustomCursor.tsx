@@ -58,7 +58,6 @@ export default function CustomCursor() {
 
   return (
     <div ref={dotRef} className="cursor-dot" aria-hidden="true">
-      <div className="cursor-ring" />
       <svg className="cursor-arrow" width="20" height="20" viewBox="0 0 24 24">
         <path
           d="M5 3l14 7-6 2-2 6-6-15z"
@@ -66,6 +65,16 @@ export default function CustomCursor() {
           stroke="#FFFFFF"
           strokeWidth="1.5"
           strokeLinejoin="round"
+        />
+      </svg>
+      <svg className="cursor-hand" width="18" height="18" viewBox="0 0 24 24">
+        <path
+          d="M9 13V5a2 2 0 1 1 4 0v6l1.05-1.05a1.75 1.75 0 0 1 2.47 0l3.13 3.13a3.5 3.5 0 0 1 1.03 2.47V16a5.5 5.5 0 0 1-5.5 5.5h-1.2a5.2 5.2 0 0 1-3.8-1.65l-3.4-3.72a1.7 1.7 0 0 1 2.45-2.35L9 15V13z"
+          fill="#2F6BFF"
+          stroke="#FFFFFF"
+          strokeWidth="1.5"
+          strokeLinejoin="round"
+          strokeLinecap="round"
         />
       </svg>
     </div>
