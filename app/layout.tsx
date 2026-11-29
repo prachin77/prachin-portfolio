@@ -1,14 +1,8 @@
 import type React from "react"
 import type { Metadata, Viewport } from "next"
-import { Inter, JetBrains_Mono } from "next/font/google"
+import { JetBrains_Mono } from "next/font/google"
 import CustomCursor from "./components/portfolio/CustomCursor"
 import "./globals.css"
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-})
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
@@ -62,12 +56,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${jetbrainsMono.variable}`}
+      className={jetbrainsMono.variable}
       suppressHydrationWarning
     >
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <meta name="format-detection" content="telephone=no" />
         <script
           dangerouslySetInnerHTML={{
@@ -76,7 +68,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="bg-white font-sans antialiased">
+      <body className="bg-white font-mono antialiased">
         {children}
         <CustomCursor />
       </body>
