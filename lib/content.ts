@@ -4,7 +4,7 @@ export const profile = {
   tagline:
     "AI & ML · Transformers, LLMs/SLMs, agentic systems, and the infrastructure beneath them",
   about:
-    "I'm an AI/ML engineer who likes understanding systems from the ground up. At Medscred I'm building domain-specific speech-to-text models for Indian-language doctor–patient conversations, optimising CPU inference with ONNX Runtime. Before that, I scaled a high-load system from ~100K to 500K requests per minute at Axentra OS, and built secure authentication and REST APIs at Nuvion Technologies. My work sits between transformer internals, agentic systems, and the infrastructure that makes them reliable in production.",
+    "I'm an AI/ML engineer who likes understanding systems from the ground up. At Medscred I'm working on AI applications for healthcare, exploring how machine learning can support real-world care. Before that, I scaled a high-load system from ~100K to 500K requests per minute at Axentra OS, and built secure authentication and REST APIs at Nuvion Technologies. My work sits between transformer internals, agentic systems, and the infrastructure that makes them reliable in production.",
   moreAbout: [
     {
       title: "The work",
@@ -17,10 +17,6 @@ export const profile = {
     {
       title: "The foundation",
       body: "B.Tech in Computer Science & Engineering with a specialisation in Big Data Analytics at Ganpat University, 2022 – 2026.",
-    },
-    {
-      title: "Right now",
-      body: "Building speech-to-text for Indian-language medical conversations at Medscred. Open to full-time roles and ambitious systems work.",
     },
     {
       title: "Before code",
@@ -46,7 +42,7 @@ export const experiences: Experience[] = [
     period: "Oct 2026 – Present",
     location: "Ahmedabad, Gujarat",
     summary:
-      "Building domain-specific speech-to-text models for Indian-language doctor–patient conversations. Integrating open-source ASR models, optimising CPU inference with ONNX Runtime, and wiring the models into practical APIs.",
+      "Contributing to healthcare-focused AI initiatives and helping turn promising ideas into practical, reliable tools for clinical settings.",
     logo: "medscred",
     current: true,
   },
