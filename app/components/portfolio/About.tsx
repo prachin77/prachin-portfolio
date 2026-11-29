@@ -16,8 +16,8 @@ export default function About() {
         I&apos;m an <span className="em-permanent text-gray-600" data-cursor="ring">AI/ML engineer</span> who
         likes understanding systems from the ground up. At{" "}
         <span className="em-permanent text-gray-600" data-cursor="ring">Medscred</span> I&apos;m
-        building domain-specific speech-to-text models for Indian-language
-        doctor–patient conversations, optimising CPU inference with ONNX Runtime.
+        working on AI applications for healthcare, exploring how machine
+        learning can support real-world care.
         Before that, I scaled a high-load system from ~100K to 500K requests per
         minute at Axentra OS, and built secure authentication and REST APIs at
         Nuvion Technologies. My work sits between{" "}
