@@ -9,7 +9,14 @@ export const metadata: Metadata = {
     "Posts on AI, machine learning, and ideas explored through code by Prachin Nayak.",
 }
 
-export default function PostsPage() {
+type PostsPageProps = {
+  searchParams: Promise<{ filter?: string }>
+}
+
+export default async function PostsPage({ searchParams }: PostsPageProps) {
+  const { filter } = await searchParams
+  const activeFilter = filter === "posts" ? "posts" : "all"
+
   return (
     <main className="min-h-screen bg-white text-gray-950">
       <div className="mx-auto w-full max-w-[992px] px-5 pb-24 pt-16 sm:px-8 lg:px-12">
@@ -43,7 +50,27 @@ export default function PostsPage() {
               Notes on research, machine learning, and ideas made clearer by building them.
             </p>
 
-            <ul className="mt-10 border-y border-gray-200">
+            <nav aria-label="Post categories" className="mt-8 flex items-center gap-5 border-b border-gray-200">
+              <Link
+                href="/blog"
+                aria-current={activeFilter === "all" ? "page" : undefined}
+                className={`relative pb-3 text-sm transition-colors ${activeFilter === "all" ? "text-gray-950" : "text-gray-500 hover:text-gray-950"}`}
+              >
+                All
+                {activeFilter === "all" && <span className="absolute inset-x-0 bottom-0 h-px bg-gray-950" />}
+              </Link>
+              <Link
+                href="/blog?filter=posts"
+                aria-current={activeFilter === "posts" ? "page" : undefined}
+                className={`relative inline-flex items-center gap-2 pb-3 text-sm transition-colors ${activeFilter === "posts" ? "text-gray-950" : "text-gray-500 hover:text-gray-950"}`}
+              >
+                <span className="size-2 rounded-full bg-blue-500" aria-hidden="true" />
+                Posts
+                {activeFilter === "posts" && <span className="absolute inset-x-0 bottom-0 h-px bg-gray-950" />}
+              </Link>
+            </nav>
+
+            <ul className="mt-0 border-y border-gray-200">
               {posts.map((post, index) => (
                 <li key={post.slug} className="border-b border-gray-100 last:border-b-0">
                   <Link
