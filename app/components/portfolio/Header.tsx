@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import Link from "next/link"
 import { BookOpen, FileDown, Github, Linkedin, Mail } from "lucide-react"
 import { profile } from "@/lib/content"
 import { EMAIL, GITHUB, LINKEDIN, RESUME_URL } from "@/lib/site"
@@ -12,8 +12,6 @@ const socials = [
 ]
 
 export default function Header() {
-  const [showComingSoon, setShowComingSoon] = useState(false)
-
   return (
     <header className="flex items-start justify-between gap-6">
       <div className="min-w-0 flex-1 space-y-2">
@@ -53,26 +51,13 @@ export default function Header() {
             <span>CV</span>
           </a>
 
-          <div
-            className="relative"
-            onMouseEnter={() => setShowComingSoon(true)}
-            onMouseLeave={() => setShowComingSoon(false)}
+          <Link
+            href="/blog"
+            className="inline-flex h-9 items-center gap-2 rounded-md border border-gray-200 bg-white px-4 text-sm font-medium text-gray-950 shadow-sm transition-colors hover:bg-gray-50 hover:text-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 focus-visible:ring-offset-2"
           >
-            <button
-              type="button"
-              className="inline-flex h-9 items-center gap-2 rounded-md border border-gray-200 bg-white px-4 text-sm font-medium text-gray-950 shadow-sm transition-colors hover:bg-gray-50 hover:text-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 focus-visible:ring-offset-2"
-            >
-              <BookOpen className="size-4" strokeWidth={2} />
-              <span>Writing</span>
-            </button>
-
-            {showComingSoon && (
-              <span className="absolute -bottom-10 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-gray-900 px-3 py-1.5 text-xs font-medium text-white shadow-lg z-10">
-                Coming Soon
-                <span className="absolute -top-1 left-1/2 -translate-x-1/2 size-2 rotate-45 bg-gray-900" />
-              </span>
-            )}
-          </div>
+            <BookOpen className="size-4" strokeWidth={2} />
+            <span>Writing</span>
+          </Link>
         </nav>
       </div>
 
