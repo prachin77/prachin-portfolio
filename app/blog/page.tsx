@@ -1,7 +1,9 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { ArrowLeft, ArrowUpRight, BookOpen } from "lucide-react"
+import { ArrowLeft, ArrowUpRight, BookOpen, FileText } from "lucide-react"
 import { posts } from "@/lib/content"
+
+const REPO_URL = "https://github.com/prachin77/TransformerFromScratch"
 
 export const metadata: Metadata = {
   title: "Posts — Prachin Nayak",
@@ -46,9 +48,30 @@ export default async function PostsPage({ searchParams }: PostsPageProps) {
             <h1 className="mt-4 text-4xl font-bold tracking-tight text-gray-950 sm:text-5xl">
               Posts
             </h1>
-            <p className="mt-5 max-w-xl text-pretty font-mono text-sm leading-relaxed text-gray-500">
-              Notes on research, machine learning, and ideas made clearer by building them.
-            </p>
+
+            <div className="mt-5 max-w-2xl space-y-4 text-pretty font-mono text-sm leading-relaxed text-gray-500">
+              <p>
+                I built TransformerFromScratch as a from-scratch PyTorch
+                implementation of the original encoder–decoder Transformer from{" "}
+                <span className="italic">Attention Is All You Need</span>, trained
+                for English → Hindi translation. Attention, sinusoidal positional
+                encoding, layer norm, residual blocks, masking, and the training
+                loop are written directly — no prebuilt transformer layers.
+              </p>
+              <p>
+                The paper-sized configuration (d_model 512, 6 layers, 8 heads,
+                d_ff 512) comes to 71.4M parameters with a 30k word-level
+                vocabulary. The reference run trained on a 50k-pair subset of the
+                IIT Bombay English–Hindi corpus for 20 epochs — about 6.9 hours on
+                a single T4 — and brought the loss from 5.44 down to 3.86.
+              </p>
+              <p>
+                It&apos;s a learning build rather than a tuned translation system:
+                full BLEU/chrF evaluation is still on the list, along with the full
+                1.66M-pair corpus and a BPE tokenizer. I&apos;ll write up the parts
+                that were most useful to work through here.
+              </p>
+            </div>
 
             <nav aria-label="Post categories" className="mt-8 flex items-center gap-5 border-b border-gray-200">
               <Link
@@ -70,29 +93,49 @@ export default async function PostsPage({ searchParams }: PostsPageProps) {
               </Link>
             </nav>
 
-            <ul className="mt-0 border-y border-gray-200">
-              {posts.map((post, index) => (
-                <li key={post.slug} className="border-b border-gray-100 last:border-b-0">
-                  <Link
-                    href={`/blog/${post.slug}`}
-                    className="group grid grid-cols-[10px_minmax(0,1fr)_auto] items-baseline gap-x-3 py-4 transition-colors hover:text-blue-700 sm:gap-x-4"
-                  >
-                    <span className="relative top-[-1px] size-2 rounded-full bg-blue-500" aria-hidden="true" />
-                    <span className="min-w-0 text-sm leading-relaxed">
-                      <span className="mr-1 font-mono text-[10px] text-gray-300">0{index + 1}</span>
-                      <span className="font-medium text-gray-950 group-hover:text-blue-700">
-                        {post.title}
+            {posts.length === 0 ? (
+              <div className="mt-8 rounded-lg border border-dashed border-gray-200 bg-gray-50/50 px-6 py-14 text-center">
+                <FileText className="mx-auto size-5 text-gray-300" strokeWidth={1.75} />
+                <p className="mt-4 text-sm font-medium text-gray-950">No posts yet.</p>
+                <p className="mx-auto mt-2 max-w-sm font-mono text-xs leading-relaxed text-gray-500">
+                  The first write-ups are in progress. For now, the code behind them
+                  lives on GitHub.
+                </p>
+                <a
+                  href={REPO_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-6 inline-flex items-center gap-1 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-gray-400 transition-colors hover:text-blue-600"
+                >
+                  TransformerFromScratch
+                  <ArrowUpRight className="size-3.5" />
+                </a>
+              </div>
+            ) : (
+              <ul className="mt-0 border-y border-gray-200">
+                {posts.map((post, index) => (
+                  <li key={post.slug} className="border-b border-gray-100 last:border-b-0">
+                    <Link
+                      href={`/blog/${post.slug}`}
+                      className="group grid grid-cols-[10px_minmax(0,1fr)_auto] items-baseline gap-x-3 py-4 transition-colors hover:text-blue-700 sm:gap-x-4"
+                    >
+                      <span className="relative top-[-1px] size-2 rounded-full bg-blue-500" aria-hidden="true" />
+                      <span className="min-w-0 text-sm leading-relaxed">
+                        <span className="mr-1 font-mono text-[10px] text-gray-300">0{index + 1}</span>
+                        <span className="font-medium text-gray-950 group-hover:text-blue-700">
+                          {post.title}
+                        </span>
+                        <span className="text-gray-500"> — {post.excerpt}</span>
                       </span>
-                      <span className="text-gray-500"> — {post.excerpt}</span>
-                    </span>
-                    <span className="hidden items-center gap-1 font-mono text-[10px] uppercase tracking-[0.1em] text-gray-400 sm:inline-flex">
-                      {post.date}
-                      <ArrowUpRight className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+                      <span className="hidden items-center gap-1 font-mono text-[10px] uppercase tracking-[0.1em] text-gray-400 sm:inline-flex">
+                        {post.date}
+                        <ArrowUpRight className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
 
             <Link
               href="/"

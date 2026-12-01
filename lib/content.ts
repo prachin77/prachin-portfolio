@@ -200,20 +200,8 @@ export type WritingPost = {
   paragraphs: string[]
 }
 
-export const posts: WritingPost[] = [
-  {
-    slug: "implementing-ai-foundations-in-pytorch",
-    title: "Implementing an Early AI Paper in PyTorch",
-    excerpt:
-      "A personal note on exploring research papers and implementing their ideas from scratch.",
-    date: "30 Nov 2026",
-    sourceUrl: "https://x.com/OftenObstinate/status/2127447799478538565",
-    paragraphs: [
-      "I’m currently working as an AI & ML intern at a med-fintech startup. Outside of work, I enjoy exploring research papers and implementing them from scratch in PyTorch.",
-      "Recently, I implemented a foundational paper connected to the origins of the term artificial intelligence. Working through the ideas in code is one way I like to understand the foundations behind the field.",
-    ],
-  },
-]
+// No posts for now — new write-ups can be added here.
+export const posts: WritingPost[] = []
 
 export const education = {
   school: "Ganpat University",
