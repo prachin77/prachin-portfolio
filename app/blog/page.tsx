@@ -6,18 +6,18 @@ import { posts } from "@/lib/content"
 const REPO_URL = "https://github.com/prachin77/TransformerFromScratch"
 
 export const metadata: Metadata = {
-  title: "Posts — Prachin Nayak",
+  title: "Writing — Prachin Nayak",
   description:
-    "Posts on AI, machine learning, and ideas explored through code by Prachin Nayak.",
+    "Writing on AI, machine learning, and ideas explored through code by Prachin Nayak.",
 }
 
-type PostsPageProps = {
+type WritingPageProps = {
   searchParams: Promise<{ filter?: string }>
 }
 
-export default async function PostsPage({ searchParams }: PostsPageProps) {
+export default async function WritingPage({ searchParams }: WritingPageProps) {
   const { filter } = await searchParams
-  const activeFilter = filter === "posts" ? "posts" : "all"
+  const activeFilter = filter === "writing" ? "writing" : "all"
 
   return (
     <main className="min-h-screen bg-white text-gray-950">
@@ -43,17 +43,17 @@ export default async function PostsPage({ searchParams }: PostsPageProps) {
           <section className="mt-20 sm:mt-28">
             <p className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.22em] text-gray-400">
               <BookOpen className="size-3.5" />
-              Writing / Posts
+              Writing
             </p>
             <h1 className="mt-4 text-4xl font-bold tracking-tight text-gray-950 sm:text-5xl">
-              Posts
+              Writing
             </h1>
 
             <p className="mt-5 max-w-xl text-pretty font-mono text-sm leading-relaxed text-gray-500">
               Notes on research, machine learning, and ideas made clearer by building them.
             </p>
 
-            <nav aria-label="Post categories" className="mt-8 flex items-center gap-5 border-b border-gray-200">
+            <nav aria-label="Writing categories" className="mt-8 flex items-center gap-5 border-b border-gray-200">
               <Link
                 href="/blog"
                 aria-current={activeFilter === "all" ? "page" : undefined}
@@ -63,20 +63,20 @@ export default async function PostsPage({ searchParams }: PostsPageProps) {
                 {activeFilter === "all" && <span className="absolute inset-x-0 bottom-0 h-px bg-gray-950" />}
               </Link>
               <Link
-                href="/blog?filter=posts"
-                aria-current={activeFilter === "posts" ? "page" : undefined}
-                className={`relative inline-flex items-center gap-2 pb-3 text-sm transition-colors ${activeFilter === "posts" ? "text-gray-950" : "text-gray-500 hover:text-gray-950"}`}
+                href="/blog?filter=writing"
+                aria-current={activeFilter === "writing" ? "page" : undefined}
+                className={`relative inline-flex items-center gap-2 pb-3 text-sm transition-colors ${activeFilter === "writing" ? "text-gray-950" : "text-gray-500 hover:text-gray-950"}`}
               >
                 <span className="size-2 rounded-full bg-blue-500" aria-hidden="true" />
-                Posts
-                {activeFilter === "posts" && <span className="absolute inset-x-0 bottom-0 h-px bg-gray-950" />}
+                Writing
+                {activeFilter === "writing" && <span className="absolute inset-x-0 bottom-0 h-px bg-gray-950" />}
               </Link>
             </nav>
 
             {posts.length === 0 ? (
               <div className="mt-8 rounded-lg border border-dashed border-gray-200 bg-gray-50/50 px-6 py-14 text-center">
                 <FileText className="mx-auto size-5 text-gray-300" strokeWidth={1.75} />
-                <p className="mt-4 text-sm font-medium text-gray-950">No posts yet.</p>
+                <p className="mt-4 text-sm font-medium text-gray-950">No writing yet.</p>
                 <p className="mx-auto mt-2 max-w-sm font-mono text-xs leading-relaxed text-gray-500">
                   The first write-ups are in progress. For now, the code behind them
                   lives on GitHub.
@@ -93,7 +93,7 @@ export default async function PostsPage({ searchParams }: PostsPageProps) {
               </div>
             ) : (
               <ul className="mt-0 border-y border-gray-200">
-                {posts.map((post, index) => (
+                {posts.map((post) => (
                   <li key={post.slug} className="border-b border-gray-100 last:border-b-0">
                     <Link
                       href={`/blog/${post.slug}`}
@@ -101,7 +101,6 @@ export default async function PostsPage({ searchParams }: PostsPageProps) {
                     >
                       <span className="relative top-[-1px] size-2 rounded-full bg-blue-500" aria-hidden="true" />
                       <span className="min-w-0 text-sm leading-relaxed">
-                        <span className="mr-1 font-mono text-[10px] text-gray-300">0{index + 1}</span>
                         <span className="font-medium text-gray-950 group-hover:text-blue-700">
                           {post.title}
                         </span>
