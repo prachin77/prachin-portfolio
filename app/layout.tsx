@@ -1,6 +1,7 @@
 import type React from "react"
 import type { Metadata, Viewport } from "next"
 import { JetBrains_Mono } from "next/font/google"
+import Script from "next/script"
 import CustomCursor from "./components/portfolio/CustomCursor"
 import "./globals.css"
 
@@ -56,21 +57,21 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={jetbrainsMono.variable}
       suppressHydrationWarning
     >
       <head>
         <meta name="format-detection" content="telephone=no" />
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              "try{if(sessionStorage.getItem('intro-seen')||matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.dataset.introSeen='1'}}catch(e){}",
-          }}
-        />
       </head>
       <body className="bg-white font-mono antialiased">
         {children}
         <CustomCursor />
+        <Script
+          id="intro-state-check"
+          src="/intro-state.js"
+          strategy="beforeInteractive"
+        />
       </body>
     </html>
   )

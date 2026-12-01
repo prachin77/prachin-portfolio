@@ -2,6 +2,14 @@
 
 import { useEffect, useState } from "react"
 
+function hasSeen() {
+  try {
+    return window.sessionStorage.getItem("intro-seen") === "1"
+  } catch {
+    return false
+  }
+}
+
 function markSeen() {
   try {
     window.sessionStorage.setItem("intro-seen", "1")
@@ -16,7 +24,8 @@ export default function IntroOverlay() {
   const [hidden, setHidden] = useState(false)
 
   useEffect(() => {
-    if (document.documentElement.dataset.introSeen) {
+    if (document.documentElement.dataset.introSeen || hasSeen()) {
+      markSeen()
       setHidden(true)
       return
     }
