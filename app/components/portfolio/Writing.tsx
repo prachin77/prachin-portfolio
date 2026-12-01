@@ -12,7 +12,7 @@ export default function Writing() {
           href="/blog"
           className="mb-2 inline-flex shrink-0 items-center gap-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-gray-400 transition-colors hover:text-blue-600"
         >
-          All writing
+          All posts
           <ArrowUpRight className="size-3.5" />
         </Link>
       </div>

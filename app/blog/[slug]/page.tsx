@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
   const post = await getPost(slug)
 
   if (!post) {
-    return { title: "Writing not found — Prachin Nayak" }
+    return { title: "Post not found — Prachin Nayak" }
   }
 
   return {
@@ -42,7 +42,7 @@ export default async function PostPage({ params }: PostPageProps) {
               className="group inline-flex items-center gap-2 font-mono text-sm text-gray-500 transition-colors hover:text-gray-950"
             >
               <ArrowLeft className="size-4 transition-transform duration-300 group-hover:-translate-x-0.5" />
-              All writing
+              All posts
             </Link>
 
             <Link href="/" className="flex items-center gap-2.5">
@@ -56,7 +56,7 @@ export default async function PostPage({ params }: PostPageProps) {
           <article className="mx-auto mt-20 max-w-2xl sm:mt-28">
             <p className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.22em] text-gray-400">
               <BookOpen className="size-3.5" />
-              Writing / {post.date}
+              Post / {post.date}
             </p>
             <h1 className="mt-5 text-3xl font-bold leading-tight tracking-tight text-gray-950 sm:text-5xl">
               {post.title}
@@ -77,7 +77,7 @@ export default async function PostPage({ params }: PostPageProps) {
               rel="noopener noreferrer"
               className="group mt-10 inline-flex items-center gap-2 border-b border-gray-200 pb-1 font-mono text-xs text-gray-500 transition-colors hover:border-blue-500 hover:text-blue-700"
             >
-              {post.sourceLabel ?? "View the original"}
+              {post.sourceLabel ?? "Read the original post"}
               <ArrowUpRight className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </a>
           </article>
@@ -88,7 +88,7 @@ export default async function PostPage({ params }: PostPageProps) {
               className="group inline-flex items-center gap-2 font-mono text-sm text-gray-500 transition-colors hover:text-gray-950"
             >
               <ArrowLeft className="size-4 transition-transform group-hover:-translate-x-0.5" />
-              All writing
+              All posts
             </Link>
           </footer>
         </div>

@@ -6,7 +6,7 @@ import { ArrowUpRight } from "lucide-react"
 import { posts } from "@/lib/content"
 import Reveal from "./Reveal"
 
-const TABS = ["All", "Writing"] as const
+const TABS = ["All", "Posts"] as const
 type Tab = (typeof TABS)[number]
 
 export default function WritingList() {
@@ -17,43 +17,44 @@ export default function WritingList() {
     <div>
       <div
         role="tablist"
-        aria-label="Writing categories"
+        aria-label="Post categories"
         className="flex items-center gap-5 border-b border-gray-200"
       >
         {TABS.map((tab, index) => (
-          <div key={tab} className="flex items-center gap-5">
+          <button
+            key={tab}
+            type="button"
+            role="tab"
+            aria-selected={active === tab}
+            onClick={() => setActive(tab)}
+            className={`relative inline-flex items-center gap-2 pb-3 text-sm transition-colors ${
+              active === tab
+                ? "text-gray-950"
+                : "text-gray-500 hover:text-gray-950"
+            }`}
+          >
             {index > 0 && (
               <span
                 aria-hidden="true"
-                className="size-2 rounded-full bg-blue-500"
+                className="size-2 shrink-0 rounded-full bg-blue-500"
               />
             )}
-            <button
-              type="button"
-              role="tab"
-              aria-selected={active === tab}
-              onClick={() => setActive(tab)}
-              className={`relative pb-3 text-sm transition-colors ${
-                active === tab
-                  ? "text-gray-950"
-                  : "text-gray-500 hover:text-gray-950"
-              }`}
-            >
+            <span className="relative">
               {tab}
-              <span
-                aria-hidden="true"
-                className={`absolute inset-x-0 bottom-0 h-px bg-gray-950 transition-opacity ${
-                  active === tab ? "opacity-100" : "opacity-0"
-                }`}
-              />
-            </button>
-          </div>
+              {active === tab && (
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-0 -bottom-3 h-px bg-gray-950"
+                />
+              )}
+            </span>
+          </button>
         ))}
       </div>
 
       {visible.length === 0 ? (
         <div className="mt-6 rounded-lg border border-dashed border-gray-200 bg-gray-50/50 px-5 py-8 text-center">
-          <p className="text-sm font-medium text-gray-950">No writing yet.</p>
+          <p className="text-sm font-medium text-gray-950">No posts yet.</p>
           <p className="mt-1 font-mono text-xs text-gray-500">
             The first write-ups are in progress.
           </p>
