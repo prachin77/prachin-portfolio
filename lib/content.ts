@@ -197,11 +197,26 @@ export type WritingPost = {
   excerpt: string
   date: string
   sourceUrl: string
+  sourceLabel?: string
   paragraphs: string[]
 }
 
-// No posts for now — new write-ups can be added here.
-export const posts: WritingPost[] = []
+export const posts: WritingPost[] = [
+  {
+    slug: "transformer-from-scratch",
+    title: "Building the Transformer from Scratch in PyTorch",
+    excerpt:
+      "A from-scratch encoder–decoder Transformer for English → Hindi translation — attention, positional encoding, masking, and training written directly in PyTorch.",
+    date: "01 Dec 2026",
+    sourceUrl: "https://github.com/prachin77/TransformerFromScratch",
+    sourceLabel: "View the project on GitHub",
+    paragraphs: [
+      "TransformerFromScratch is a from-scratch PyTorch implementation of the original encoder–decoder Transformer from Attention Is All You Need, trained for English → Hindi translation. Attention, sinusoidal positional encoding, layer norm, residual blocks, masking, and the training loop are written directly — no prebuilt transformer layers.",
+      "The paper-sized configuration (d_model 512, 6 layers, 8 heads, d_ff 512) comes to 71.4M parameters with a 30k word-level vocabulary. The reference run trained on a 50k-pair subset of the IIT Bombay English–Hindi corpus for 20 epochs — about 6.9 hours on a single T4 — and brought the loss from 5.44 down to 3.86.",
+      "It's a learning build rather than a tuned translation system: full BLEU/chrF evaluation is still on the list, along with the full 1.66M-pair corpus and a BPE tokenizer.",
+    ],
+  },
+]
 
 export const education = {
   school: "Ganpat University",

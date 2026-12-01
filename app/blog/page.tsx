@@ -49,29 +49,9 @@ export default async function PostsPage({ searchParams }: PostsPageProps) {
               Posts
             </h1>
 
-            <div className="mt-5 max-w-2xl space-y-4 text-pretty font-mono text-sm leading-relaxed text-gray-500">
-              <p>
-                I built TransformerFromScratch as a from-scratch PyTorch
-                implementation of the original encoder–decoder Transformer from{" "}
-                <span className="italic">Attention Is All You Need</span>, trained
-                for English → Hindi translation. Attention, sinusoidal positional
-                encoding, layer norm, residual blocks, masking, and the training
-                loop are written directly — no prebuilt transformer layers.
-              </p>
-              <p>
-                The paper-sized configuration (d_model 512, 6 layers, 8 heads,
-                d_ff 512) comes to 71.4M parameters with a 30k word-level
-                vocabulary. The reference run trained on a 50k-pair subset of the
-                IIT Bombay English–Hindi corpus for 20 epochs — about 6.9 hours on
-                a single T4 — and brought the loss from 5.44 down to 3.86.
-              </p>
-              <p>
-                It&apos;s a learning build rather than a tuned translation system:
-                full BLEU/chrF evaluation is still on the list, along with the full
-                1.66M-pair corpus and a BPE tokenizer. I&apos;ll write up the parts
-                that were most useful to work through here.
-              </p>
-            </div>
+            <p className="mt-5 max-w-xl text-pretty font-mono text-sm leading-relaxed text-gray-500">
+              Notes on research, machine learning, and ideas made clearer by building them.
+            </p>
 
             <nav aria-label="Post categories" className="mt-8 flex items-center gap-5 border-b border-gray-200">
               <Link

@@ -77,7 +77,7 @@ export default async function PostPage({ params }: PostPageProps) {
               rel="noopener noreferrer"
               className="group mt-10 inline-flex items-center gap-2 border-b border-gray-200 pb-1 font-mono text-xs text-gray-500 transition-colors hover:border-blue-500 hover:text-blue-700"
             >
-              Read the original post on X
+              {post.sourceLabel ?? "Read the original post"}
               <ArrowUpRight className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </a>
           </article>
