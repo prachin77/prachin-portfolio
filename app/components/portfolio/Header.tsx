@@ -1,6 +1,5 @@
 "use client"
 
-import Link from "next/link"
 import { BookOpen, FileDown, Github, Linkedin, Mail } from "lucide-react"
 import { profile } from "@/lib/content"
 import { EMAIL, GITHUB, LINKEDIN, RESUME_URL } from "@/lib/site"
@@ -51,13 +50,21 @@ export default function Header() {
             <span>CV</span>
           </a>
 
-          <Link
-            href="/blog"
-            className="inline-flex h-9 items-center gap-2 rounded-md border border-gray-200 bg-white px-4 text-sm font-medium text-gray-950 shadow-sm transition-colors hover:bg-gray-50 hover:text-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 focus-visible:ring-offset-2"
-          >
-            <BookOpen className="size-4" strokeWidth={2} />
-            <span>Writing</span>
-          </Link>
+          <div className="group relative">
+            <button
+              type="button"
+              aria-disabled="true"
+              aria-describedby="header-writing-status"
+              className="inline-flex h-9 items-center gap-2 rounded-md border border-gray-200 bg-white px-4 text-sm font-medium text-gray-950 shadow-sm transition-colors hover:bg-gray-50 hover:text-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 focus-visible:ring-offset-2"
+            >
+              <BookOpen className="size-4" strokeWidth={2} />
+              <span>Writing</span>
+            </button>
+            <span id="header-writing-status" role="tooltip" className="pointer-events-none absolute -bottom-10 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-md bg-gray-900 px-3 py-1.5 text-xs font-medium text-white opacity-0 shadow-lg transition-opacity group-hover:opacity-100 group-focus-within:opacity-100">
+              Coming Soon
+              <span className="absolute -top-1 left-1/2 size-2 -translate-x-1/2 rotate-45 bg-gray-900" aria-hidden="true" />
+            </span>
+          </div>
         </nav>
       </div>
 

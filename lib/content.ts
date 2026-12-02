@@ -15,10 +15,6 @@ export const profile = {
       body: "Deep learning, language models, inference optimisation, and building agentic systems that actually work end to end.",
     },
     {
-      title: "The foundation",
-      body: "B.Tech in Computer Science & Engineering with a specialisation in Big Data Analytics at Ganpat University, 2022 – 2026.",
-    },
-    {
       title: "Before code",
       body: "When I was 10 I was scouted by the Rajasthan Royals for their All India Youth Talent pool and spent years representing Gujarat in Under-14 national cricket. Competing against older athletes on a national stage taught me how to lead teams and make clear decisions when the stakes are high.",
     },

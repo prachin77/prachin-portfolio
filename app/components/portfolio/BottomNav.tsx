@@ -1,7 +1,6 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import Link from "next/link"
 import {
   Award,
   BookOpen,
@@ -87,15 +86,22 @@ export default function BottomNav() {
 
           <span className="mx-0.5 h-5 w-px shrink-0 bg-gray-200" />
 
-          <Link
-            href="/blog"
-            aria-label="Writing"
-            title="Writing"
-            className="flex h-8 min-w-8 shrink-0 items-center justify-center gap-2 rounded-full px-1.5 text-sm font-medium text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-950 sm:h-9 sm:min-w-9 sm:px-2 lg:h-10 lg:min-w-10 lg:px-3.5"
-          >
-            <BookOpen className="size-[18px] shrink-0" strokeWidth={2} />
-            <span className="hidden lg:inline">Writing</span>
-          </Link>
+          <div className="group relative">
+            <button
+              type="button"
+              aria-label="Writing"
+              aria-disabled="true"
+              aria-describedby="nav-writing-status"
+              className="flex h-8 min-w-8 shrink-0 items-center justify-center gap-2 rounded-full px-1.5 text-sm font-medium text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 sm:h-9 sm:min-w-9 sm:px-2 lg:h-10 lg:min-w-10 lg:px-3.5"
+            >
+              <BookOpen className="size-[18px] shrink-0" strokeWidth={2} />
+              <span className="hidden lg:inline">Writing</span>
+            </button>
+            <span id="nav-writing-status" role="tooltip" className="pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-gray-900 px-3 py-1.5 text-xs font-medium text-white opacity-0 shadow-lg transition-opacity group-hover:opacity-100 group-focus-within:opacity-100">
+              Coming Soon
+              <span className="absolute -bottom-1 left-1/2 size-2 -translate-x-1/2 rotate-45 bg-gray-900" aria-hidden="true" />
+            </span>
+          </div>
         </nav>
       </div>
     </div>
