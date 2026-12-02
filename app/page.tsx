@@ -8,7 +8,6 @@ import IntroOverlay from "./components/portfolio/IntroOverlay"
 import Projects from "./components/portfolio/Projects"
 import Recognition from "./components/portfolio/Recognition"
 import Toolkit from "./components/portfolio/Toolkit"
-import Writing from "./components/portfolio/Writing"
 
 export default function Home() {
   return (
@@ -23,7 +22,6 @@ export default function Home() {
           <Projects />
           <Toolkit />
           <Recognition />
-          <Writing />
           <Education />
           <Footer />
         </div>
