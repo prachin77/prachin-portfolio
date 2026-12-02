@@ -2,7 +2,7 @@ export const profile = {
   name: "Prachin Nayak",
   role: "AI & ML",
   tagline:
-    "AI & ML · Transformers, LLMs/SLMs, agentic systems, and the infrastructure beneath them",
+    "AI & ML · Transformers, LLMs/SLMs, fine-tuning, agentic systems, and the infrastructure beneath them",
   about:
     "I'm an AI/ML engineer who likes understanding systems from the ground up. At Medscred I'm working on AI applications for healthcare, exploring how machine learning can support real-world care. Before that, I scaled a high-load system from ~100K to 500K requests per minute at Axentra OS, and built secure authentication and REST APIs at Nuvion Technologies. My work sits between transformer internals, agentic systems, and the infrastructure that makes them reliable in production.",
   moreAbout: [
