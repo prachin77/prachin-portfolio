@@ -100,7 +100,7 @@ export const projects: Project[] = [
     name: "yaPT",
     stack: ["Qwen 0.6B Base", "Transformers", "TRL", "LoRA", "SFT", "DPO"],
     description:
-      "Qwen 0.6B Base fine-tuned with SFT and DPO to explore preference optimization and model alignment. Built with LoRA and the Hugging Face training stack to shape a more expressive, sarcastic conversational voice with dark humor.",
+      "Qwen 0.6B Base fine-tuned to not follow human instructions . Post training done to make model more sassy , sarcastic , badass which uses cuss words and dark humor for interaction giving human like feel .",
     status: "in-progress",
     href: "https://github.com/prachin77/yaPT",
   },
