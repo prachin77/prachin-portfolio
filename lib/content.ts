@@ -66,7 +66,8 @@ export type Project = {
   name: string
   stack: string[]
   description: string
-  metric: string
+  metric?: string
+  status?: "in-progress"
   href: string
 }
 
@@ -96,12 +97,12 @@ export const projects: Project[] = [
     href: "https://github.com/prachin77/LLM",
   },
   {
-    name: "RepoJudge",
-    stack: ["LangGraph", "FastAPI", "Docker", "Groq", "React"],
+    name: "yaPT",
+    stack: ["Qwen 0.6B Base", "Transformers", "TRL", "LoRA", "SFT", "DPO"],
     description:
-      "Autonomous multi-agent code due-diligence system coordinating six specialised agents with deterministic AST, Ruff, Radon, Pytest, and Bandit tooling. Cut scan latency from 140 seconds to 42 seconds.",
-    metric: "Latency −65%",
-    href: "https://github.com/prachin77/hack-micro1",
+      "Qwen 0.6B Base fine-tuned with SFT and DPO to explore preference optimization and model alignment. Built with LoRA and the Hugging Face training stack to shape a more expressive, sarcastic conversational voice with dark humor.",
+    status: "in-progress",
+    href: "https://github.com/prachin77/yaPT",
   },
 ]
 
@@ -143,7 +144,7 @@ export const skillGroups = [
       "Transformers",
       "PEFT",
       "SFT",
-      "HuggingFace Libraries",
+      "TRL",
       "LangFuse",
     ],
   },
