@@ -22,9 +22,17 @@ export default function Projects() {
                     {project.name}
                   </h3>
                 </div>
-                <span className="ml-auto shrink-0 rounded-md border border-gray-200 px-2 py-0.5 font-mono text-[10px] font-semibold text-gray-600">
-                  {project.metric}
-                </span>
+                {(project.status || project.metric) && (
+                  <span
+                    className={`ml-auto shrink-0 rounded-md border px-2 py-0.5 font-mono text-[10px] font-semibold ${
+                      project.status === "in-progress"
+                        ? "border-red-200 bg-red-50 text-red-700"
+                        : "border-gray-200 text-gray-600"
+                    }`}
+                  >
+                    {project.status === "in-progress" ? "In Progress" : project.metric}
+                  </span>
+                )}
               </div>
 
               <p className="mt-2 font-mono text-xs leading-relaxed text-gray-500">
@@ -36,7 +44,7 @@ export default function Projects() {
                   {project.stack.map((item) => (
                     <span
                       key={item}
-                      className="inline-flex items-center rounded-md bg-gray-100 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-gray-700"
+                      className="inline-flex items-center rounded-md bg-gray-100 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-gray-700 transition-colors hover:bg-blue-50 hover:text-blue-700"
                     >
                       {item}
                     </span>
