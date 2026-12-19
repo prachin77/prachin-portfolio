@@ -34,7 +34,7 @@ export type Experience = {
 export const experiences: Experience[] = [
   {
     company: "Medscred",
-    role: "AI & ML Intern",
+    role: "AI & ML Engineer",
     period: "Oct 2026 – Present",
     location: "Ahmedabad, Gujarat",
     summary:
@@ -45,7 +45,7 @@ export const experiences: Experience[] = [
   {
     company: "Axentra OS",
     role: "System Design Engineer Intern",
-    period: "Feb 2026 – Apr 2026",
+    period: "Feb 2026 – Aug 2026",
     location: "Remote",
     summary:
       "Improved system performance by introducing Redis caching, simplifying request processing, and removing bottlenecks. Helped scale the backend from ~100K to 500K requests per minute without Kafka, with reliability backed by comprehensive test cases.",
@@ -90,7 +90,7 @@ export const projects: Project[] = [
   },
   {
     name: "10.8M Parameter GPT",
-    stack: ["PyTorch", "AdamW", "Deep Learning"],
+    stack: ["PyTorch"],
     description:
       "Decoder-only Transformer with 6 layers, 6 attention heads, and 384-dimensional embeddings, trained on ~700K characters for 5,000 iterations. Full training and inference pipeline with causal self-attention and character-level generation.",
     metric: "Loss 4.53 → 0.48",
@@ -115,22 +115,17 @@ export const skillGroups = [
       "C/C++",
       "MySQL",
       "MongoDB",
-      "SQLite",
-      "Hive",
-      "Firebase",
     ],
   },
   {
     title: "Libraries / Frameworks",
     items: [
       "FastAPI",
-      "Flask",
       "PyTorch",
       "Pandas",
       "Numpy",
       "Langgraph",
       "LlamaIndex",
-      "Smolagents",
     ],
   },
   {
