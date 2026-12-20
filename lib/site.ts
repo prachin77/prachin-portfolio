@@ -2,7 +2,7 @@ export const EMAIL = "prachinnayak07@gmail.com"
 export const LINKEDIN = "https://linkedin.com/in/prachin-nayak-635962256"
 export const GITHUB = "https://github.com/prachin77"
 export const RESUME_URL =
-  "https://drive.google.com/file/d/16C5fzYkC1PRcAujMJ0WJmK3cfh1vIMnV/view?usp=sharing"
+  "https://drive.google.com/file/d/1-9g8p1igBJAh6rInWelR-93imafGooNT/view?usp=sharing"
 
 export const SITE_URL = "https://prachinnayak.vercel.app"
 
